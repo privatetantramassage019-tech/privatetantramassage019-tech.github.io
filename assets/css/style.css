@@ -421,9 +421,74 @@ p {
   transform: translateY(-5px) rotate(-45deg);
 }
 
-@media (max-width: 900px) {
+/* Language switch: both languages on wide screens, only the other one on phones */
+
+.lang {
+  display: inline-flex;
+  flex: none;
+  padding: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+}
+
+.lang a {
+  display: grid;
+  place-items: center;
+  min-width: 2.4rem;
+  height: 2rem;
+  padding: 0 0.55rem;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+}
+
+.lang a:hover {
+  color: var(--cream);
+}
+
+.lang a[aria-current] {
+  background: rgba(201, 164, 92, 0.2);
+  color: var(--gold-2);
+}
+
+/* Below 1200px the full navigation no longer fits on one line, so it moves behind the menu button */
+@media (min-width: 1201px) {
+  .nav {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 1200px) {
+  .site-header__inner {
+    gap: 0.75rem;
+  }
+
   .nav-toggle {
     display: inline-block;
+    order: 2;
+  }
+
+  .lang {
+    order: 1;
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .lang a[aria-current] {
+    display: none;
+  }
+
+  .lang a {
+    width: 46px;
+    height: 46px;
+    padding: 0 0 0 0.14em;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    color: var(--cream);
   }
 
   .nav {
@@ -467,14 +532,31 @@ p {
   }
 }
 
-@media (max-width: 400px) {
+/* Phones: the brand stays on one line beside the language and menu buttons */
+@media (max-width: 480px) {
+  .brand {
+    gap: 0.55rem;
+  }
+
   .brand__name {
     font-size: 1.05rem;
+    white-space: nowrap;
   }
 
   .brand img {
     width: 34px;
     height: 34px;
+  }
+}
+
+@media (max-width: 370px) {
+  .brand__name {
+    font-size: 0.92rem;
+    letter-spacing: 0.08em;
+  }
+
+  .brand__tag {
+    letter-spacing: 0.28em;
   }
 }
 
@@ -883,6 +965,14 @@ details.more[open] summary::after {
 
 .review p {
   font-size: 0.95rem;
+}
+
+.review__lang {
+  color: var(--muted);
+  font-size: 0.85em;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 .review time {
@@ -1393,7 +1483,7 @@ details.more[open] summary::after {
   color: var(--gold-2);
 }
 
-/* Floating booking button (phones, where the header has no booking button) */
+/* Floating booking button, where the header's booking button is behind the menu button */
 
 .book-float {
   position: fixed;
@@ -1434,7 +1524,7 @@ details.more[open] summary::after {
   transform: translateY(12px);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1200px) {
   .book-float {
     display: inline-flex;
   }

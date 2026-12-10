@@ -5,25 +5,93 @@
   var root = document.documentElement;
   var body = document.body;
 
+  // Texts the script writes, in the page's language (index.html is German, en/index.html English)
+  var T = /^en/.test(root.lang)
+    ? {
+        menuOpen: "Open menu",
+        menuClose: "Close menu",
+        photo: "Photo",
+        close: "Close",
+        prev: "Previous photo",
+        next: "Next photo",
+        groups: { massage: "Tantra massages", companion: "Companion Experience · Premium" },
+        choose: "Please choose",
+        chooseSession: "Choose a session first",
+        sunday: "Sunday is not available. Please choose another day.",
+        tooLate: "Sorry, it is too late for today. Please choose another day.",
+        hours: function (saturday, from, to) {
+          return (saturday ? "On Saturdays" : "Monday to Friday") + " I am available from " + from +
+            " to " + to + ".";
+        },
+        past: "This time has already passed today. Please choose a later time.",
+        under18: "Requests are only possible from the age of 18.",
+        missing: "Please fill in the marked fields.",
+        checkWhen: "Please check the date and time.",
+        gateEyebrow: "Adults only",
+        gateTitle: "Welcome to <em>Private Tantra</em>",
+        gateText: "This website contains erotic content. Please confirm that you are at least 18 years old.",
+        gateYes: "I am 18+",
+        gateLeave: "Leave"
+      }
+    : {
+        menuOpen: "Menü öffnen",
+        menuClose: "Menü schliessen",
+        photo: "Foto",
+        close: "Schliessen",
+        prev: "Vorheriges Foto",
+        next: "Nächstes Foto",
+        groups: { massage: "Tantra-Massagen", companion: "Companion Experience · Premium" },
+        choose: "Bitte wählen",
+        chooseSession: "Zuerst Sitzung wählen",
+        sunday: "Sonntag ist nicht verfügbar. Bitte wählen Sie einen anderen Tag.",
+        tooLate: "Für heute ist es leider zu spät. Bitte wählen Sie einen anderen Tag.",
+        hours: function (saturday, from, to) {
+          return (saturday ? "Samstags" : "Montag bis Freitag") + " bin ich von " + from + " bis " + to +
+            " Uhr verfügbar.";
+        },
+        past: "Diese Uhrzeit ist heute schon vorbei. Bitte wählen Sie eine spätere Uhrzeit.",
+        under18: "Anfragen sind nur ab 18 Jahren möglich.",
+        missing: "Bitte füllen Sie die markierten Felder aus.",
+        checkWhen: "Bitte prüfen Sie Datum und Uhrzeit.",
+        gateEyebrow: "Nur für Erwachsene",
+        gateTitle: "Willkommen bei <em>Private Tantra</em>",
+        gateText: "Diese Website enthält erotische Inhalte. Bitte bestätigen Sie, dass Sie " +
+          "mindestens 18 Jahre alt sind.",
+        gateYes: "Ich bin 18+",
+        gateLeave: "Verlassen"
+      };
+
   // Mobile navigation
   var toggle = document.querySelector(".nav-toggle");
   var closeNav = function () {
     body.classList.remove("nav-open");
     if (toggle) {
       toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "Menü öffnen");
+      toggle.setAttribute("aria-label", T.menuOpen);
     }
   };
   if (toggle) {
     toggle.addEventListener("click", function () {
       var open = body.classList.toggle("nav-open");
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      toggle.setAttribute("aria-label", open ? "Menü schliessen" : "Menü öffnen");
+      toggle.setAttribute("aria-label", open ? T.menuClose : T.menuOpen);
     });
     document.querySelectorAll(".nav a").forEach(function (link) {
       link.addEventListener("click", closeNav);
     });
   }
+
+  // Language switch: open the other language at the section being read
+  document.querySelectorAll(".lang a:not([aria-current])").forEach(function (link) {
+    var base = link.getAttribute("href");
+    link.addEventListener("click", function () {
+      var here = "";
+      document.querySelectorAll("main > section[id]").forEach(function (section) {
+        if (section.getBoundingClientRect().top <= window.innerHeight * 0.35) here = section.id;
+      });
+      link.setAttribute("href", here && here !== "top" ? base + "#" + here : base);
+    });
+  });
 
   // Header background once the page scrolls
   var header = document.querySelector(".site-header");
@@ -65,12 +133,15 @@
   if (links.length && typeof HTMLDialogElement === "function") {
     var dialog = document.createElement("dialog");
     dialog.className = "lightbox";
-    dialog.setAttribute("aria-label", "Foto");
+    dialog.setAttribute("aria-label", T.photo);
     dialog.innerHTML =
       '<div class="lightbox__stage"><img class="lightbox__img" alt=""></div>' +
-      '<button class="lightbox__btn lightbox__close" type="button" aria-label="Schliessen">&times;</button>' +
-      '<button class="lightbox__btn lightbox__prev" type="button" aria-label="Vorheriges Foto">&larr;</button>' +
-      '<button class="lightbox__btn lightbox__next" type="button" aria-label="Nächstes Foto">&rarr;</button>' +
+      '<button class="lightbox__btn lightbox__close" type="button" aria-label="' + T.close + '">' +
+      "&times;</button>" +
+      '<button class="lightbox__btn lightbox__prev" type="button" aria-label="' + T.prev + '">' +
+      "&larr;</button>" +
+      '<button class="lightbox__btn lightbox__next" type="button" aria-label="' + T.next + '">' +
+      "&rarr;</button>" +
       '<p class="lightbox__count" aria-live="polite"></p>';
     body.appendChild(dialog);
 
@@ -160,7 +231,6 @@
     // Opening hours for massages by weekday (0 = Sunday): [first start, last start]
     var HOURS = { 1: ["10:00", "19:00"], 2: ["10:00", "19:00"], 3: ["10:00", "19:00"],
       4: ["10:00", "19:00"], 5: ["10:00", "19:00"], 6: ["12:00", "17:00"] };
-    var GROUPS = { massage: "Tantra-Massagen", companion: "Companion Experience · Premium" };
 
     // The massage cards and the companion packages are the single source of names and prices.
     var sessions = {};
@@ -178,7 +248,7 @@
       sessions[id] = { kind: kind, name: el.getAttribute("data-name"), options: options };
       if (!groups[kind]) {
         groups[kind] = document.createElement("optgroup");
-        groups[kind].label = GROUPS[kind];
+        groups[kind].label = T.groups[kind];
         session.appendChild(groups[kind]);
       }
       var opt = document.createElement("option");
@@ -213,7 +283,7 @@
       duration.innerHTML = "";
       var first = document.createElement("option");
       first.value = "";
-      first.textContent = massage ? "Bitte wählen" : "Zuerst Sitzung wählen";
+      first.textContent = massage ? T.choose : T.chooseSession;
       duration.appendChild(first);
       if (massage) {
         s.options.forEach(function (o, i) {
@@ -255,19 +325,18 @@
       var bad = null;
       if (mode() === "massage") {
         if (!hours) {
-          problem = "Sonntag ist nicht verfügbar. Bitte wählen Sie einen anderen Tag.";
+          problem = T.sunday;
           bad = date;
         } else if (today && nowTime() > hours[1]) {
-          problem = "Für heute ist es leider zu spät. Bitte wählen Sie einen anderen Tag.";
+          problem = T.tooLate;
           bad = date;
         } else if (time.value && (time.value < hours[0] || time.value > hours[1])) {
-          problem = (day === 6 ? "Samstags" : "Montag bis Freitag") + " bin ich von " + hours[0] +
-            " bis " + hours[1] + " Uhr verfügbar.";
+          problem = T.hours(day === 6, hours[0], hours[1]);
           bad = time;
         }
       }
       if (!problem && today && time.value && time.value <= nowTime()) {
-        problem = "Diese Uhrzeit ist heute schon vorbei. Bitte wählen Sie eine spätere Uhrzeit.";
+        problem = T.past;
         bad = time;
       }
       if (!problem) return null;
@@ -312,11 +381,11 @@
       var whenBad = checkWhen();
       if (firstBad || whenBad) {
         if (!age.disabled && age.value && +age.value < 18) {
-          error.textContent = "Anfragen sind nur ab 18 Jahren möglich.";
+          error.textContent = T.under18;
         } else if (firstBad) {
-          error.textContent = "Bitte füllen Sie die markierten Felder aus.";
+          error.textContent = T.missing;
         } else {
-          error.textContent = "Bitte prüfen Sie Datum und Uhrzeit.";
+          error.textContent = T.checkWhen;
         }
         error.hidden = false;
         (firstBad || whenBad).focus();
@@ -378,7 +447,7 @@
     });
   }
 
-  // The floating "Termin buchen" button steps aside where the page has its own booking buttons: over
+  // The floating booking button steps aside where the page has its own booking buttons: over
   // the companion packages and the booking form. Only the bottom strip of the screen, where it sits,
   // counts.
   var bookFloat = document.querySelector(".book-float");
@@ -418,13 +487,12 @@
     gate.innerHTML =
       '<div class="age-gate__panel">' +
       (logo ? '<img class="mandala" src="' + logo.getAttribute("src") + '" alt="">' : "") +
-      '<p class="eyebrow">Nur für Erwachsene</p>' +
-      '<h2 id="age-title">Willkommen bei <em>Private Tantra</em></h2>' +
-      "<p>Diese Website enthält erotische Inhalte. Bitte bestätigen Sie, dass Sie mindestens " +
-      "18 Jahre alt sind.</p>" +
+      '<p class="eyebrow">' + T.gateEyebrow + "</p>" +
+      '<h2 id="age-title">' + T.gateTitle + "</h2>" +
+      "<p>" + T.gateText + "</p>" +
       '<div class="actions">' +
-      '<button class="btn" type="button" data-age="yes">Ich bin 18+</button>' +
-      '<a class="btn btn--ghost" href="https://www.google.ch/">Verlassen</a>' +
+      '<button class="btn" type="button" data-age="yes">' + T.gateYes + "</button>" +
+      '<a class="btn btn--ghost" href="https://www.google.ch/">' + T.gateLeave + "</a>" +
       "</div></div>";
     body.appendChild(gate);
     var enter = gate.querySelector("[data-age=yes]");

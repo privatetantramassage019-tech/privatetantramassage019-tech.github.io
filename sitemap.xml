@@ -1,4 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://privatetantra.ch/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://privatetantra.ch/</loc>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://privatetantra.ch/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://privatetantra.ch/en/"/>
+  </url>
+  <url>
+    <loc>https://privatetantra.ch/en/</loc>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://privatetantra.ch/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://privatetantra.ch/en/"/>
+  </url>
 </urlset>

@@ -1,14 +1,16 @@
 # privatetantra.ch
 
-The Private Tantra website: one page of plain HTML, CSS and a little JavaScript. There is no build step,
-no WordPress and no database, so any static web host can serve it as it is. It is published with GitHub
-Pages from this repository's `main` branch.
+The Private Tantra website: one page in German and one in English, in plain HTML, CSS and a little
+JavaScript. There is no build step, no WordPress and no database, so any static web host can serve it as
+it is. It is published with GitHub Pages from this repository's `main` branch.
 
 ## The page
 
-`index.html` has seven sections, in this order: hero, Massagen & Preise (`#massagen`), the premium
-Companion Experience box (`#companion`), Galerie (`#galerie`), Über mich (`#ueber-mich`), Erfahrungen
-(`#erfahrungen`) and Termin buchen with the booking form (`#kontakt`).
+`index.html` (German) and `en/index.html` (English) have the same seven sections, in this order: hero,
+Massagen & Preise (`#massagen`), the premium Companion Experience box (`#companion`), Galerie
+(`#galerie`), Über mich (`#ueber-mich`), Erfahrungen (`#erfahrungen`) and Termin buchen with the booking
+form (`#kontakt`). The section ids are the same in both languages, so the DE / EN switch in the header
+opens the other page at the section being read.
 
 The old addresses (`/massagen/`, `/kontakt/`, …) are small pages that forward to the matching section,
 so links shared over the years still work. The old massage anchors (`/massagen#standard` and so on) still
@@ -17,8 +19,9 @@ land on the right card.
 Shared files:
 
 - `assets/css/style.css`: all styles (colours and fonts at the top, under `:root`)
-- `assets/js/main.js`: mobile menu, photo viewer, booking form, the floating booking button on phones,
-  the 18+ notice and the fade-in on scroll
+- `assets/js/main.js`: mobile menu, language switch, photo viewer, booking form, the floating booking
+  button, the 18+ notice and the fade-in on scroll. The texts it writes (form messages, the 18+ notice)
+  are in `T` at the top, in German and English; the page's `lang` attribute picks one.
 - `assets/fonts/`: Cormorant Garamond and Jost, served from the site itself so no visitor data goes to
   Google
 - `assets/img/`: logo and photos (`-sm` files are the smaller versions used in grids)
@@ -51,6 +54,10 @@ The parts that switch are marked `data-mode="massage"` or `data-mode="companion"
 - **Phone number**: `data-phone` on `<form id="booking-form">`, plus the WhatsApp link in the footer.
 
 ## Common edits
+
+- **Both languages**: every change to text, prices, durations or hours goes into `index.html` and
+  `en/index.html`. The English page links the shared files one folder up (`../assets/…`). The German
+  reviews are translated on the English page and marked "translated from German".
 
 - **Opening hours** are shown in the hero and in the `.info` list beside the form; the form checks
   against `HOURS` in `assets/js/main.js`. Change all three together.
