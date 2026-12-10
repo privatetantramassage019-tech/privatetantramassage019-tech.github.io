@@ -993,6 +993,23 @@ details.more[open] summary::after {
   resize: vertical;
 }
 
+/* iOS Safari gives native date and time fields a minimum width of their own, which pushed them past
+   the card on phones. Without the native look they keep the width the layout gives them. */
+.form input[type="date"],
+.form input[type="time"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.form input::-webkit-date-and-time-value {
+  min-height: 1.7em;
+  margin: 0;
+  text-align: left;
+}
+
 .form select {
   appearance: none;
   padding-right: 2.6rem;
