@@ -29,9 +29,11 @@ and opens WhatsApp with it. The client sends it themselves.
 
 - **Massages, durations and prices** in the form are read from the massage cards, so a price is changed
   in one place: the card's `<div><dt>60 min</dt><dd><small>CHF</small>300</dd></div>` line.
-- **Deposit**: sessions of at least `data-deposit-from` minutes (on `<form id="booking-form">`,
-  currently `120`) show a deposit box the client must tick. Change the number to move the threshold.
-  The wording is in the `#f-deposit` block and in the "Längere Termine" note beside the form.
+- **Deposit**: for now the page only says, in the "Längere Termine" note beside the form, that longer
+  sessions need a deposit. To make the form ask for it, put a number of minutes in `data-deposit-from`
+  on `<form id="booking-form">` (it is empty): sessions at least that long then show a deposit box the
+  client must tick, and the WhatsApp message says the deposit is understood. The box's wording is in the
+  `#f-deposit` block.
 - **Opening hours** for the date and time check are `HOURS` in `assets/js/main.js`. The hours shown on
   the page are in the hero and beside the form.
 - **Phone number**: `data-phone` on the form, plus the WhatsApp links in the page.
