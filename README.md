@@ -6,9 +6,9 @@ Pages from this repository's `main` branch.
 
 ## The page
 
-`index.html` has seven sections, in this order: hero, Massagen & Preise (`#massagen`), Companion
-Experience with its request form (`#companion`), Galerie (`#galerie`), Über mich (`#ueber-mich`),
-Erfahrungen (`#erfahrungen`) and Termin buchen (`#kontakt`).
+`index.html` has seven sections, in this order: hero, Massagen & Preise (`#massagen`), the premium
+Companion Experience box (`#companion`), Galerie (`#galerie`), Über mich (`#ueber-mich`), Erfahrungen
+(`#erfahrungen`) and Termin buchen with the booking form (`#kontakt`).
 
 The old addresses (`/massagen/`, `/kontakt/`, …) are small pages that forward to the matching section,
 so links shared over the years still work. The old massage anchors (`/massagen#standard` and so on) still
@@ -17,35 +17,43 @@ land on the right card.
 Shared files:
 
 - `assets/css/style.css`: all styles (colours and fonts at the top, under `:root`)
-- `assets/js/main.js`: mobile menu, photo viewer, companion form, the 18+ notice and the fade-in on
-  scroll
+- `assets/js/main.js`: mobile menu, photo viewer, booking form, the floating booking button on phones,
+  the 18+ notice and the fade-in on scroll
 - `assets/fonts/`: Cormorant Garamond and Jost, served from the site itself so no visitor data goes to
   Google
 - `assets/img/`: logo and photos (`-sm` files are the smaller versions used in grids)
 
 ## Booking
 
-Regular sessions (up to a few hours) are booked over WhatsApp. Each massage card's "Buchen" button and
-the "Termin buchen" button open WhatsApp with a short English message to fill in (session, duration,
-preferred date and time, about me). The text is in the button's `href`, URL-encoded, after `?text=`.
+Every booking goes through the form in `#kontakt`. It sends nothing to any server: it checks the entries
+and opens WhatsApp with an English message, which the client sends themselves. The WhatsApp number is
+otherwise only in the footer.
 
-### Companion form
+The session the client picks sets the form's mode:
 
-The 6–12 and 12–24 hour packages are requested with the form in `#companion`, because they are screened
-first. The form sends nothing to any server. It checks the entries and opens WhatsApp with an English
-message holding the package, preferred start, full name, age, nationality and how the client would like
-the date to be planned. The client sends it themselves. Requests under 18 are refused in the form.
+- **Massages** ask for duration, date, time, first visit and a few words about the client. Date and time
+  are checked against the opening hours, `HOURS` in `assets/js/main.js`. Same-day requests are fine, but
+  not for a time that has already passed; the message marks them "(today)".
+- **Companion packages** show the companion instructions (request, review, deposit) and ask for the start
+  date, an optional start time, full name, age, nationality, first visit, a few words about the client,
+  how the date should be planned, and a tick that the request is reviewed first and a deposit follows.
+  Requests under 18 are refused.
 
-- **Packages**: the two `.package` boxes show "Preis auf Anfrage". Put a price in their
-  `.package__price` line once there is one. The form's choices are the `name="package"` radios.
-- **Steps**: the three steps beside the form (request, review, deposit) are the `ol.steps` list.
-- **Deposit**: the form only says that a deposit is arranged after the review, in the `#c-deposit`
-  checkbox the client must tick. There is no amount on the page.
-- **Phone number**: `data-phone` on `<form id="companion-form">`, plus the WhatsApp links in the page.
+The parts that switch are marked `data-mode="massage"` or `data-mode="companion"` in the form.
+
+- **Sessions and prices** are read from the page, so a price is changed in one place: each massage
+  card's `data-session` and its price lines (`<div><dt>60 min</dt><dd><small>CHF</small>300</dd></div>`),
+  and each `.tier` box in `#companion`. The "Buchen" and "Anfrage stellen" buttons preselect their
+  session through `data-book`.
+- **Companion packages**: the two `.tier` boxes show "Preis auf Anfrage" in `.tier__price`. Put the
+  price there, and the package text under `.tier__unit`, once there is one.
+- **Same day**: said in the hero and in the note beside the form.
+- **Phone number**: `data-phone` on `<form id="booking-form">`, plus the WhatsApp link in the footer.
 
 ## Common edits
 
-- **Opening hours** are shown in the hero and in `ul.hours` under `#kontakt`.
+- **Opening hours** are shown in the hero and in the `.info` list beside the form; the form checks
+  against `HOURS` in `assets/js/main.js`. Change all three together.
 - **A review**: the three short quotes are under `#erfahrungen`; all eight in full are in the
   "Alle 8 Bewertungen lesen" block below them. Update the count in the hero and the section title too.
 - **Photos**: the six in the grid are the `<a>` elements in `.gallery`; the others are hidden links
