@@ -143,129 +143,22 @@
     });
   }
 
-  // Booking form: builds a WhatsApp message, nothing is sent anywhere else.
-  var form = document.getElementById("booking-form");
-  if (form) setUpBooking(form);
+  // Companion request form: builds a WhatsApp message, nothing is sent anywhere else.
+  var form = document.getElementById("companion-form");
+  if (form) setUpCompanion(form);
 
-  function setUpBooking(form) {
+  function setUpCompanion(form) {
     var phone = form.getAttribute("data-phone");
-    var depositFrom = parseInt(form.getAttribute("data-deposit-from"), 10) || Infinity;
-    var massage = form.querySelector("#f-massage");
-    var duration = form.querySelector("#f-duration");
-    var summary = form.querySelector("#f-summary");
-    var date = form.querySelector("#f-date");
-    var time = form.querySelector("#f-time");
-    var when = form.querySelector("#f-when");
-    var deposit = form.querySelector("#f-deposit");
-    var depositOk = form.querySelector("#f-deposit-ok");
-    var error = form.querySelector("#f-error");
-
-    // Opening hours by weekday (0 = Sunday): [first start, last start]
-    var HOURS = { 1: ["10:00", "19:00"], 2: ["10:00", "19:00"], 3: ["10:00", "19:00"],
-      4: ["10:00", "19:00"], 5: ["10:00", "19:00"], 6: ["12:00", "17:00"] };
-
-    // The massage cards are the single source of names and prices.
-    var sessions = {};
-    document.querySelectorAll("[data-session]").forEach(function (card) {
-      var id = card.getAttribute("data-session");
-      var options = [];
-      card.querySelectorAll(".prices > div").forEach(function (row) {
-        var label = row.querySelector("dt").textContent.trim();
-        var price = row.querySelector("dd").textContent.replace(/[^0-9]/g, "");
-        var n = parseFloat(label);
-        options.push({ label: label, price: price, minutes: /h/.test(label) ? n * 60 : n });
-      });
-      sessions[id] = { name: card.getAttribute("data-name"), options: options };
-      var opt = document.createElement("option");
-      opt.value = id;
-      opt.textContent = sessions[id].name;
-      massage.appendChild(opt);
-    });
+    var date = form.querySelector("#c-date");
+    var time = form.querySelector("#c-time");
+    var age = form.querySelector("#c-age");
+    var error = form.querySelector("#c-error");
 
     var pad = function (n) {
       return (n < 10 ? "0" : "") + n;
     };
     var today = new Date();
     date.min = today.getFullYear() + "-" + pad(today.getMonth() + 1) + "-" + pad(today.getDate());
-
-    var selected = function () {
-      var s = sessions[massage.value];
-      return s && duration.value !== "" ? { session: s, option: s.options[+duration.value] } : null;
-    };
-
-    var fillDurations = function () {
-      var s = sessions[massage.value];
-      duration.innerHTML = "";
-      if (!s) {
-        duration.disabled = true;
-        duration.innerHTML = '<option value="">Zuerst Massage wählen</option>';
-      } else {
-        duration.disabled = false;
-        duration.innerHTML = '<option value="">Bitte wählen</option>';
-        s.options.forEach(function (o, i) {
-          var opt = document.createElement("option");
-          opt.value = String(i);
-          opt.textContent = o.label + " · CHF " + o.price;
-          duration.appendChild(opt);
-        });
-      }
-      update();
-    };
-
-    var update = function () {
-      var pick = selected();
-      summary.hidden = !pick;
-      if (pick) {
-        var strong = document.createElement("strong");
-        strong.textContent = "CHF " + pick.option.price;
-        summary.textContent = pick.session.name + ", " + pick.option.label + ": ";
-        summary.appendChild(strong);
-      }
-      var needsDeposit = !!pick && pick.option.minutes >= depositFrom;
-      deposit.hidden = !needsDeposit;
-      depositOk.required = needsDeposit;
-    };
-
-    var checkWhen = function () {
-      when.hidden = true;
-      date.classList.remove("is-invalid");
-      time.classList.remove("is-invalid");
-      if (!date.value) return true;
-      var day = new Date(date.value + "T12:00:00").getDay();
-      var hours = HOURS[day];
-      if (!hours) {
-        when.textContent = "Sonntag ist nicht verfügbar. Bitte wählen Sie einen anderen Tag.";
-        when.hidden = false;
-        date.classList.add("is-invalid");
-        return false;
-      }
-      time.min = hours[0];
-      time.max = hours[1];
-      if (time.value && (time.value < hours[0] || time.value > hours[1])) {
-        when.textContent = (day === 6 ? "Samstags" : "Montag bis Freitag") + " bin ich von " + hours[0] +
-          " bis " + hours[1] + " Uhr verfügbar.";
-        when.hidden = false;
-        time.classList.add("is-invalid");
-        return false;
-      }
-      return true;
-    };
-
-    massage.addEventListener("change", fillDurations);
-    duration.addEventListener("change", update);
-    date.addEventListener("change", checkWhen);
-    time.addEventListener("change", checkWhen);
-
-    // "Buchen" on a card preselects that massage.
-    document.querySelectorAll("[data-book]").forEach(function (button) {
-      button.addEventListener("click", function () {
-        massage.value = button.getAttribute("data-book");
-        fillDurations();
-        setTimeout(function () {
-          duration.focus({ preventScroll: true });
-        }, 500);
-      });
-    });
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();
@@ -275,39 +168,49 @@
       });
 
       var firstBad = null;
+      var mark = function (el) {
+        el.classList.add("is-invalid");
+        if (!firstBad) firstBad = el;
+      };
       form.querySelectorAll("input, select, textarea").forEach(function (el) {
-        var empty = el.type === "radio" ? !form.querySelector('[name="' + el.name + '"]:checked') : !el.checkValidity();
-        if (el.required && empty) {
-          el.classList.add("is-invalid");
-          if (!firstBad) firstBad = el;
-        }
+        if (!el.required) return;
+        var bad = el.type === "radio"
+          ? !form.querySelector('[name="' + el.name + '"]:checked')
+          : !el.checkValidity() || (el.type !== "checkbox" && !el.value.trim());
+        if (bad) mark(el);
       });
-      var whenOk = checkWhen();
-      if (firstBad || !whenOk) {
-        error.textContent = "Bitte füllen Sie die markierten Felder aus.";
+      if (firstBad) {
+        error.textContent = age.value && +age.value < 18 && age === firstBad
+          ? "Anfragen sind nur ab 18 Jahren möglich."
+          : "Bitte füllen Sie die markierten Felder aus.";
         error.hidden = false;
-        (firstBad || date).focus();
+        firstBad.focus();
         return;
       }
 
-      var pick = selected();
       var data = new FormData(form);
       var d = new Date(date.value + "T12:00:00");
-      var dateText = d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      var start = d.toLocaleDateString("en-GB", {
+        weekday: "long", day: "numeric", month: "long", year: "numeric"
+      });
+      if (time.value) start += ", " + time.value;
       var lines = [
         "Hello Ainhoa,",
         "",
-        "I would like to book a session:",
-        "• Massage: " + pick.session.name,
-        "• Duration: " + pick.option.label + " (CHF " + pick.option.price + ")",
-        "• Preferred date: " + dateText + ", " + time.value
+        "I would like to request a companion booking:",
+        "• Package: " + data.get("package"),
+        "• Preferred start: " + start,
+        "• Full name: " + data.get("name").trim(),
+        "• Age: " + data.get("age"),
+        "• Nationality: " + data.get("nationality").trim(),
+        "",
+        "How I would like our date to be planned:",
+        data.get("plan").trim(),
+        "",
+        "I understand that my request will be reviewed first and that a deposit is required afterwards.",
+        "",
+        "Thank you"
       ];
-      if (data.get("alt").trim()) lines.push("• Alternative: " + data.get("alt").trim());
-      lines.push("• First visit: " + data.get("first"));
-      lines.push("", "About me: " + data.get("intro").trim());
-      if (data.get("notes").trim()) lines.push("", "Notes: " + data.get("notes").trim());
-      if (!deposit.hidden) lines.push("", "I understand that a deposit is required for this booking.");
-      lines.push("", "Thank you,", data.get("name").trim());
 
       var url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(lines.join("\n"));
       var win = window.open(url, "_blank");
