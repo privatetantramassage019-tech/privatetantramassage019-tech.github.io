@@ -1,51 +1,51 @@
 # privatetantra.ch
 
-The redesigned Private Tantra website: plain HTML, CSS and a little JavaScript. There is no build step,
-no WordPress and no database, so any static web host can serve it as it is.
+The Private Tantra website: one page of plain HTML, CSS and a little JavaScript. There is no build step,
+no WordPress and no database, so any static web host can serve it as it is. It is published with GitHub
+Pages from this repository's `main` branch.
 
-## Pages
+## The page
 
-The site keeps the old site's addresses, so existing links and search results still work:
+`index.html` has six sections, in this order: hero, Massagen & Preise (`#massagen`), Galerie
+(`#galerie`), Über mich (`#ueber-mich`), Erfahrungen (`#erfahrungen`) and the booking form (`#buchen`).
 
-| Address         | File                      |
-| --------------- | ------------------------- |
-| `/`             | `index.html`              |
-| `/uber-mich/`   | `uber-mich/index.html`    |
-| `/massagen/`    | `massagen/index.html`     |
-| `/fotografien/` | `fotografien/index.html`  |
-| `/kontakt/`     | `kontakt/index.html`      |
-| `/erfahrungen/` | `erfahrungen/index.html`  |
-
-The section anchors from the old site (`/massagen#standard`, `/fotografien#selfies` and so on) still
-point at the same massages and galleries.
+The old addresses (`/massagen/`, `/kontakt/`, …) are small pages that forward to the matching section,
+so links shared over the years still work. The old massage anchors (`/massagen#standard` and so on) still
+land on the right card.
 
 Shared files:
 
-- `assets/css/style.css`: all styles (colours and fonts are set at the top, under `:root`)
-- `assets/js/main.js`: mobile menu, photo lightbox, the 18+ notice and the fade-in on scroll
+- `assets/css/style.css`: all styles (colours and fonts at the top, under `:root`)
+- `assets/js/main.js`: mobile menu, photo viewer, booking form, the 18+ notice and the fade-in on scroll
 - `assets/fonts/`: Cormorant Garamond and Jost, served from the site itself so no visitor data goes to
   Google
-- `assets/img/`: logo, photos (`-sm` files are the smaller versions used in grids)
+- `assets/img/`: logo and photos (`-sm` files are the smaller versions used in grids)
+
+## Booking form
+
+The form sends nothing to any server. It checks the entries, writes an English WhatsApp message with
+the massage, duration, price, preferred date and time, alternative, first visit, introduction and notes,
+and opens WhatsApp with it. The client sends it themselves.
+
+- **Massages, durations and prices** in the form are read from the massage cards, so a price is changed
+  in one place: the card's `<div><dt>60 min</dt><dd><small>CHF</small>300</dd></div>` line.
+- **Deposit**: sessions of at least `data-deposit-from` minutes (on `<form id="booking-form">`,
+  currently `120`) show a deposit box the client must tick. Change the number to move the threshold.
+  The wording is in the `#f-deposit` block and in the "Längere Termine" note beside the form.
+- **Opening hours** for the date and time check are `HOURS` in `assets/js/main.js`. The hours shown on
+  the page are in the hero and beside the form.
+- **Phone number**: `data-phone` on the form, plus the WhatsApp links in the page.
 
 ## Common edits
 
-- **Prices**: each massage appears twice, as a card on `index.html` and in full on
-  `massagen/index.html`. Change both. Every price is a line like
-  `<div><dt>60 min</dt><dd><small>CHF</small>300</dd></div>`.
-- **Opening hours and phone number**: in the footer of every page, and on `kontakt/index.html`.
-- **A new review**: copy one `<article class="review">…</article>` block in `erfahrungen/index.html`,
-  change the date, title, text and name, then update the count and the bars at the top of the page.
-- **Photos**: put the full image in `assets/img/galerie/` and a copy about 800 px wide next to it with
-  `-sm` before `.jpg`, then copy one `<a … data-lightbox=…>` line in `fotografien/index.html`. Add
-  `width` and `height` to the `<img>` (the pixel size of the `-sm` file) so the page doesn't jump while
-  it loads.
+- **A review**: the three short quotes are under `#erfahrungen`; all eight in full are in the
+  "Alle 8 Bewertungen lesen" block below them. Update the count in the hero and the section title too.
+- **Photos**: the six in the grid are the `<a>` elements in `.gallery`; the others are hidden links
+  that only the photo viewer opens. Update the number on the "Alle … Fotos ansehen" button.
 - **The 18+ notice**: remove the `// 18+ notice` block at the end of `assets/js/main.js` and the
-  `age-pending` lines in each page's `<head>` to turn it off.
+  `age-pending` lines in the `<head>` of `index.html` to turn it off.
 
 ## Preview
-
-Links point at folders (`massagen/`), which a web server resolves to `index.html` but a browser opening
-files from disk doesn't. To click around locally, serve the folder:
 
 ```sh
 python3 -m http.server 8000
@@ -53,7 +53,7 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-## Hosting
+## Publishing
 
-Upload everything in this folder (except this README, if you like) to the web root of the host that
-serves privatetantra.ch, replacing the WordPress files. Back up the WordPress site first.
+Commit and `git push`; GitHub Pages rebuilds within a minute or two. This repository's git settings push
+with the site's own GitHub account, so check `git config --local --list` before pushing from a new clone.
