@@ -967,14 +967,6 @@ details.more[open] summary::after {
   font-size: 0.95rem;
 }
 
-.review__lang {
-  color: var(--muted);
-  font-size: 0.85em;
-  font-weight: 400;
-  letter-spacing: normal;
-  text-transform: none;
-}
-
 .review time {
   display: block;
   margin-bottom: 0.4rem;

@@ -56,8 +56,8 @@ The parts that switch are marked `data-mode="massage"` or `data-mode="companion"
 ## Common edits
 
 - **Both languages**: every change to text, prices, durations or hours goes into `index.html` and
-  `en/index.html`. The English page links the shared files one folder up (`../assets/…`). The German
-  reviews are translated on the English page and marked "translated from German".
+  `en/index.html`. The English page links the shared files one folder up (`../assets/…`). Reviews stay
+  in the language they were written in, on both pages.
 
 - **Opening hours** are shown in the hero and in the `.info` list beside the form; the form checks
   against `HOURS` in `assets/js/main.js`. Change all three together.
