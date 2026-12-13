@@ -421,17 +421,26 @@ p {
   transform: translateY(-5px) rotate(-45deg);
 }
 
-/* Language switch: both languages on wide screens, only the other one on phones */
+/* Language switch: all languages side by side on wide screens; on smaller ones a round button
+   opens them as a list */
 
 .lang {
-  display: inline-flex;
+  position: relative;
   flex: none;
+}
+
+.lang__toggle {
+  display: none;
+}
+
+.lang__list {
+  display: flex;
   padding: 3px;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
 }
 
-.lang a {
+.lang__list a {
   display: grid;
   place-items: center;
   min-width: 2.4rem;
@@ -445,19 +454,54 @@ p {
   text-decoration: none;
 }
 
-.lang a:hover {
+.lang__list a:hover {
   color: var(--cream);
 }
 
-.lang a[aria-current] {
+.lang__list a[aria-current] {
   background: rgba(201, 164, 92, 0.2);
   color: var(--gold-2);
+}
+
+/* The full name is for screen readers on wide screens and shown in the list on smaller ones */
+.lang__name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Below 1200px the full navigation no longer fits on one line, so it moves behind the menu button */
 @media (min-width: 1201px) {
   .nav {
     margin-left: auto;
+  }
+
+  .brand__name,
+  .nav__list a,
+  .nav .btn {
+    white-space: nowrap;
+  }
+}
+
+/* Just above it the German labels and three languages only fit with a little less room between them */
+@media (min-width: 1201px) and (max-width: 1320px) {
+  .site-header__inner {
+    gap: 1rem;
+  }
+
+  .nav {
+    gap: 1.4rem;
+  }
+
+  .nav__list {
+    gap: 1.25rem;
+  }
+
+  .nav__list a {
+    letter-spacing: 0.16em;
   }
 }
 
@@ -474,21 +518,78 @@ p {
   .lang {
     order: 1;
     margin-left: auto;
-    padding: 0;
-    border: 0;
   }
 
-  .lang a[aria-current] {
-    display: none;
-  }
-
-  .lang a {
+  .js .lang__toggle {
+    display: grid;
+    place-items: center;
     width: 46px;
     height: 46px;
     padding: 0 0 0 0.14em;
     border: 1px solid var(--line-strong);
     border-radius: 50%;
+    background: transparent;
     color: var(--cream);
+    font: 500 0.7rem/1 var(--sans);
+    letter-spacing: 0.14em;
+    cursor: pointer;
+  }
+
+  .js .lang__list {
+    position: absolute;
+    top: calc(100% + 0.6rem);
+    right: 0;
+    flex-direction: column;
+    min-width: 11rem;
+    padding: 0.4rem;
+    border-radius: 14px;
+    background: var(--ink);
+    box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.9);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition:
+      opacity 0.2s var(--ease),
+      transform 0.2s var(--ease),
+      visibility 0.2s;
+  }
+
+  .js .lang.is-open .lang__list {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .js .lang__list a {
+    display: flex;
+    justify-content: flex-start;
+    gap: 0.9rem;
+    height: 2.8rem;
+    padding: 0 0.9rem;
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 0.95rem;
+    letter-spacing: normal;
+  }
+
+  .js .lang__list a[aria-current] {
+    background: rgba(201, 164, 92, 0.16);
+    color: var(--gold-2);
+  }
+
+  .js .lang__code {
+    width: 1.6rem;
+    color: var(--gold);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+  }
+
+  .js .lang__name {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
   }
 
   .nav {
@@ -557,6 +658,34 @@ p {
 
   .brand__tag {
     letter-spacing: 0.28em;
+  }
+
+  /* Slightly smaller round buttons leave the brand room beside them */
+  .site-header__inner {
+    gap: 0.5rem;
+  }
+
+  .nav-toggle,
+  .js .lang__toggle {
+    width: 42px;
+    height: 42px;
+  }
+
+  .nav-toggle span {
+    left: 12px;
+    right: 12px;
+  }
+
+  .nav-toggle span:nth-child(1) {
+    top: 15px;
+  }
+
+  .nav-toggle span:nth-child(2) {
+    top: 20px;
+  }
+
+  .nav-toggle span:nth-child(3) {
+    top: 25px;
   }
 }
 
@@ -1004,6 +1133,10 @@ details.more[open] summary::after {
   font-size: 0.95rem;
 }
 
+.note + .note {
+  margin-top: 0.8rem;
+}
+
 .note strong {
   color: var(--gold-2);
   font-weight: 500;
@@ -1055,6 +1188,7 @@ details.more[open] summary::after {
 }
 
 .form input[type="text"],
+.form input[type="tel"],
 .form input[type="number"],
 .form input[type="date"],
 .form input[type="time"],
@@ -1300,7 +1434,7 @@ details.more[open] summary::after {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  max-width: 1000px;
+  max-width: 1120px;
   margin-inline: auto;
   padding: clamp(2.4rem, 6vw, 4.2rem) clamp(1.25rem, 5vw, 4rem);
   border: 1px solid transparent;
@@ -1376,22 +1510,23 @@ details.more[open] summary::after {
 
 .tiers {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1rem, 2.5vw, 1.6rem);
-  max-width: 760px;
   margin: clamp(2rem, 4vw, 2.8rem) auto 0;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 860px) {
   .tiers {
     grid-template-columns: 1fr;
+    max-width: 460px;
   }
 }
 
 .tier {
-  display: grid;
-  justify-items: center;
-  padding: clamp(1.7rem, 4vw, 2.4rem) 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(1.7rem, 4vw, 2.2rem) 1.25rem;
   border: 1px solid var(--line-strong);
   border-radius: 20px;
   background: linear-gradient(180deg, rgba(228, 200, 144, 0.08), rgba(12, 8, 7, 0.55));
@@ -1431,15 +1566,34 @@ details.more[open] summary::after {
   text-transform: uppercase;
 }
 
+.tier__name {
+  margin: 1.2rem 0 0.6rem;
+  font-size: clamp(1.45rem, 1.3rem + 0.5vw, 1.7rem);
+}
+
+.tier .tier__text {
+  flex: 1;
+  max-width: 24rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
 .tier .tier__price {
   width: 70%;
-  margin: 1.2rem 0 1.5rem;
+  margin: 1.3rem 0 1.4rem;
   padding-top: 1.2rem;
   border-top: 1px solid var(--line);
-  color: var(--text);
+  color: var(--cream);
   font-family: var(--serif);
-  font-size: 1.25rem;
+  font-size: 1.6rem;
+  font-weight: 500;
+}
+
+.tier__price small {
+  color: var(--gold-2);
+  font-size: 0.7em;
   font-style: italic;
+  font-weight: 400;
 }
 
 .premium__note {

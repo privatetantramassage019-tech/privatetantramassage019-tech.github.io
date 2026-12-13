@@ -9,10 +9,12 @@
   <link rel="canonical" href="https://privatetantra.ch/en/">
   <link rel="alternate" hreflang="de-CH" href="https://privatetantra.ch/">
   <link rel="alternate" hreflang="en" href="https://privatetantra.ch/en/">
+  <link rel="alternate" hreflang="fr-CH" href="https://privatetantra.ch/fr/">
   <link rel="alternate" hreflang="x-default" href="https://privatetantra.ch/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_GB">
   <meta property="og:locale:alternate" content="de_CH">
+  <meta property="og:locale:alternate" content="fr_CH">
   <meta property="og:site_name" content="Private Tantra">
   <meta property="og:title" content="Private Tantra – Tantra and Erotic Massages">
   <meta property="og:description" content="Erotic tantric massages, body to body, by Ainhoa.">
@@ -65,10 +67,14 @@
         </ul>
         <a class="btn btn--sm" href="#kontakt">Book now</a>
       </nav>
-      <nav class="lang" aria-label="Language">
-        <a href="../" lang="de" hreflang="de" aria-label="Deutsch">DE</a>
-        <a href="./" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a>
-      </nav>
+      <div class="lang">
+        <button class="lang__toggle" type="button" aria-expanded="false" aria-controls="lang-list" aria-label="Language: English">EN</button>
+        <nav class="lang__list" id="lang-list" aria-label="Language">
+          <a href="../" lang="de" hreflang="de"><span class="lang__code">DE</span><span class="lang__name">Deutsch</span></a>
+          <a href="./" lang="en" hreflang="en" aria-current="page"><span class="lang__code">EN</span><span class="lang__name">English</span></a>
+          <a href="../fr/" lang="fr" hreflang="fr"><span class="lang__code">FR</span><span class="lang__name">Français</span></a>
+        </nav>
+      </div>
     </div>
   </header>
 
@@ -199,17 +205,29 @@
             <p>Longer encounters, such as a romantic girlfriend experience or a romantic getaway for two.</p>
           </div>
           <div class="tiers">
-            <article class="tier" data-session="companion-6-12" data-kind="companion" data-label="Companion · 6–12 hours" data-name="6–12 hours">
-              <p class="tier__time">6–12</p>
+            <article class="tier" data-session="companion-5" data-kind="companion" data-label="Savouring Every Moment · 5 hours" data-name="Savouring Every Moment (5 hours, from CHF 1,500)">
+              <p class="tier__time">5</p>
               <p class="tier__unit">Hours</p>
-              <p class="tier__price">Price on request</p>
-              <a class="btn btn--sm" href="#kontakt" data-book="companion-6-12">Send a request</a>
+              <h3 class="tier__name">Savouring Every Moment</h3>
+              <p class="tier__text">A delightful dinner, a special toast, genuine chemistry and intimate moments to enjoy together without rushing.</p>
+              <p class="tier__price"><small>from</small> CHF 1,500</p>
+              <a class="btn btn--sm" href="#kontakt" data-book="companion-5">Send a request</a>
             </article>
-            <article class="tier" data-session="companion-12-24" data-kind="companion" data-label="Companion · 12–24 hours" data-name="12–24 hours">
-              <p class="tier__time">12–24</p>
+            <article class="tier" data-session="companion-12" data-kind="companion" data-label="A Getaway of Pleasure · 12 hours" data-name="A Getaway of Pleasure (12 hours, from CHF 2,500)">
+              <p class="tier__time">12</p>
               <p class="tier__unit">Hours</p>
-              <p class="tier__price">Price on request</p>
-              <a class="btn btn--sm" href="#kontakt" data-book="companion-12-24">Send a request</a>
+              <h3 class="tier__name">A Getaway of Pleasure</h3>
+              <p class="tier__text">Pleasure and time are the perfect combination when shared with wonderful company.</p>
+              <p class="tier__price"><small>from</small> CHF 2,500</p>
+              <a class="btn btn--sm" href="#kontakt" data-book="companion-12">Send a request</a>
+            </article>
+            <article class="tier" data-session="companion-24" data-kind="companion" data-label="An Exclusive Indulgence · 24 hours" data-name="An Exclusive Indulgence (24 hours, from CHF 3,500)">
+              <p class="tier__time">24</p>
+              <p class="tier__unit">Hours</p>
+              <h3 class="tier__name">An Exclusive Indulgence</h3>
+              <p class="tier__text">A day and a night to enjoy exquisite company, moments of intimacy and shared pleasures without rushing.</p>
+              <p class="tier__price"><small>from</small> CHF 3,500</p>
+              <a class="btn btn--sm" href="#kontakt" data-book="companion-24">Send a request</a>
             </article>
           </div>
           <p class="premium__note">I review every request personally. After that, we arrange the deposit.</p>
@@ -356,8 +374,9 @@
         <div class="booking__intro reveal">
           <p class="eyebrow">Book now</p>
           <h2 id="booking-title">Book your session <em>today</em></h2>
-          <p>Choose your session and your preferred time. WhatsApp then opens with your request in English, and all you have to do is send it.</p>
+          <p>Choose your session and your preferred time. WhatsApp then opens with your request, and all you have to do is send it.</p>
           <p class="note"><strong>Same day too:</strong> Same-day appointments are possible, subject to availability.</p>
+          <p class="note note--lang">I communicate in <strong>English and Spanish</strong>. Unfortunately, I don't speak German yet, but you're very welcome to contact me in English or Spanish.</p>
           <ul class="info">
             <li><span>Mon–Fri</span><span>10:00–19:00</span></li>
             <li><span>Sat</span><span>12:00–17:00</span></li>
@@ -409,6 +428,11 @@
             <span class="hint">Your real first and last name.</span>
           </div>
 
+          <div class="field">
+            <label for="f-phone">Phone number</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+          </div>
+
           <div class="form__row" data-mode="companion" hidden>
             <div class="field">
               <label for="f-age">Age</label>
@@ -431,13 +455,11 @@
           <div class="field">
             <label for="f-about">About you</label>
             <textarea id="f-about" name="about" required placeholder="A few words about yourself"></textarea>
-            <span class="hint">Please write in English.</span>
           </div>
 
           <div class="field" data-mode="companion" hidden>
             <label for="f-plan">How would you like our date to be planned?</label>
             <textarea id="f-plan" name="plan" required></textarea>
-            <span class="hint">Please write in English.</span>
           </div>
 
           <label class="check" data-mode="companion" hidden>
@@ -449,7 +471,7 @@
           <button class="btn btn--block" type="submit">
             <svg aria-hidden="true"><use href="#wa"/></svg>Send via WhatsApp
           </button>
-          <p class="form__privacy">Nothing is stored: WhatsApp opens with your request as a message (in English), which you send yourself.</p>
+          <p class="form__privacy">Nothing is stored: WhatsApp opens with your request as a message, which you send yourself.</p>
         </form>
         <noscript>
           <p class="note">The form needs JavaScript. Simply send me your request directly on WhatsApp: <a href="https://wa.me/41767769921">+41 76 776 99 21</a></p>
