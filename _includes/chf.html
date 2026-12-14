@@ -1,0 +1,17 @@
+{%- comment -%}
+  An amount in CHF with a thousands separator: 1'500 in German and French, 1,500 in English.
+  lang="en" asks for the English form on any page.
+{%- endcomment -%}
+{%- assign chf_n = include.n | plus: 0 -%}
+{%- assign chf_lang = include.lang | default: page.lang -%}
+{%- if chf_lang == "en" -%}
+  {%- assign chf_sep = "," -%}
+{%- else -%}
+  {%- assign chf_sep = "'" -%}
+{%- endif -%}
+{%- if chf_n >= 1000 -%}
+  {%- assign chf_rest = chf_n | modulo: 1000 | plus: 1000 | append: "" | slice: 1, 3 -%}
+  {{- chf_n | divided_by: 1000 }}{{ chf_sep }}{{ chf_rest -}}
+{%- else -%}
+  {{- chf_n -}}
+{%- endif -%}

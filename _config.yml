@@ -1,0 +1,15 @@
+# How Jekyll builds the site. Everyday changes (opening hours, prices, the WhatsApp number) are made
+# in _data/settings.yml, and the gallery's photos are the files in gallery/.
+
+# Not part of the published site: the photo originals (the site shows resized copies of them) and
+# the files that only build it
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - gallery
+  - tools
+  - vendor
+
+liquid:
+  error_mode: strict

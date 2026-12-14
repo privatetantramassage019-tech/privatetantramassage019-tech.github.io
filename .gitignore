@@ -1,1 +1,8 @@
 .DS_Store
+_site/
+.jekyll-cache/
+.bundle/
+vendor/
+# Made from gallery/ by tools/photos.py when the site is built
+assets/img/gallery/
+_data/gallery.json

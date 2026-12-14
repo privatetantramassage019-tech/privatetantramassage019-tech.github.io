@@ -1,3 +1,7 @@
+---
+lang: fr
+root: "../"
+---
 <!doctype html>
 <html lang="fr-CH">
 <head>
@@ -38,6 +42,10 @@
   <script src="../assets/js/main.js" defer></script>
 </head>
 <body>
+{%- comment -%} Unquoted in the settings, +41767769921 is read as a number without "+" {%- endcomment -%}
+{%- assign whatsapp = site.data.settings.whatsapp | append: "" | strip -%}
+{%- unless whatsapp contains "+" %}{% assign whatsapp = whatsapp | prepend: "+" %}{% endunless -%}
+{%- assign wa_number = whatsapp | remove: "+" | remove: " " %}
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.6l2.8 5.9 6.5.8-4.8 4.5 1.2 6.4L12 17.1l-5.7 3.1 1.2-6.4-4.8-4.5 6.5-.8z"/></symbol>
     <symbol id="cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
@@ -95,7 +103,7 @@
             <span><strong>5,0</strong> sur 8 avis</span>
           </li>
           <li><span>Rendez-vous aussi <strong>le jour même</strong></span></li>
-          <li><span>Lun–ven 10h–19h · sam 12h–17h</span></li>
+          <li><span>{% include hours.html style="line" %}</span></li>
         </ul>
       </div>
     </section>
@@ -113,9 +121,7 @@
             <div class="card__body">
               <h3>Lingam intense <span class="amp">&amp;</span> body-to-body</h3>
               <p>Une charge érotique maximale du début à la fin, et un final plein d'extase.</p>
-              <dl class="prices">
-                <div><dt>60 min</dt><dd><small>CHF</small>300</dd></div>
-                <div><dt>90 min</dt><dd><small>CHF</small>450</dd></div>
+              <dl class="prices">{% include prices.html id="lingam" %}
               </dl>
               <div class="card__actions">
                 <a class="btn btn--sm" href="#kontakt" data-book="lingam"><svg aria-hidden="true"><use href="#cal"/></svg>Réserver</a>
@@ -133,10 +139,7 @@
             <div class="card__body">
               <h3>Tantra <span class="amp">&amp;</span> douche érotique WET</h3>
               <p>La douche devient pure tentation. Une expérience brûlante et profondément excitante.</p>
-              <dl class="prices">
-                <div><dt>60 min</dt><dd><small>CHF</small>350</dd></div>
-                <div><dt>90 min</dt><dd><small>CHF</small>500</dd></div>
-                <div><dt>2 h</dt><dd><small>CHF</small>600</dd></div>
+              <dl class="prices">{% include prices.html id="wet" %}
               </dl>
               <div class="card__actions">
                 <a class="btn btn--sm" href="#kontakt" data-book="wet"><svg aria-hidden="true"><use href="#cal"/></svg>Réserver</a>
@@ -155,11 +158,7 @@
               <h3>VIP Red Tantra</h3>
               <p class="tag">« Stimulation mutuelle »</p>
               <p>Le plus haut niveau érotique du tantra : deux corps et une union qui dépasse tout.</p>
-              <dl class="prices">
-                <div><dt>60 min</dt><dd><small>CHF</small>400</dd></div>
-                <div><dt>90 min</dt><dd><small>CHF</small>600</dd></div>
-                <div><dt>2 h</dt><dd><small>CHF</small>750</dd></div>
-                <div><dt>3 h</dt><dd><small>CHF</small>1000</dd></div>
+              <dl class="prices">{% include prices.html id="vip-red" %}
               </dl>
               <div class="card__actions">
                 <a class="btn btn--sm" href="#kontakt" data-book="vip-red"><svg aria-hidden="true"><use href="#cal"/></svg>Réserver</a>
@@ -177,10 +176,7 @@
             <div class="card__body">
               <h3>Massage tantrique de la prostate</h3>
               <p>Précis, puissant et plein de tension érotique, pour un final d'une intensité maximale.</p>
-              <dl class="prices">
-                <div><dt>40 min</dt><dd><small>CHF</small>250</dd></div>
-                <div><dt>60 min</dt><dd><small>CHF</small>350</dd></div>
-                <div><dt>90 min</dt><dd><small>CHF</small>500</dd></div>
+              <dl class="prices">{% include prices.html id="prostata" %}
               </dl>
               <div class="card__actions">
                 <a class="btn btn--sm" href="#kontakt" data-book="prostata"><svg aria-hidden="true"><use href="#cal"/></svg>Réserver</a>
@@ -205,29 +201,32 @@
             <p>Des rencontres plus longues, comme une girlfriend experience romantique ou une escapade romantique à deux.</p>
           </div>
           <div class="tiers">
-            <article class="tier" data-session="companion-5" data-kind="companion" data-label="Savourer chaque instant · 5 heures" data-name="Savouring Every Moment (5 hours, from CHF 1,500)">
-              <p class="tier__time">5</p>
+            {%- assign pkg = site.data.settings.packages.savouring %}
+            <article class="tier" data-session="savouring" data-kind="companion" data-label="Savourer chaque instant · {{ pkg.hours }} heures" data-name="Savouring Every Moment ({{ pkg.hours }} hours, from CHF {% include chf.html n=pkg.from lang="en" %})">
+              <p class="tier__time">{{ pkg.hours }}</p>
               <p class="tier__unit">Heures</p>
               <h3 class="tier__name">Savourer chaque instant</h3>
               <p class="tier__text">Un dîner délicieux, un toast tout particulier, une vraie complicité et des moments intimes à savourer ensemble, sans se presser.</p>
-              <p class="tier__price"><small>dès</small> CHF 1'500</p>
-              <a class="btn btn--sm" href="#kontakt" data-book="companion-5">Envoyer une demande</a>
+              <p class="tier__price"><small>dès</small> CHF {% include chf.html n=pkg.from %}</p>
+              <a class="btn btn--sm" href="#kontakt" data-book="savouring">Envoyer une demande</a>
             </article>
-            <article class="tier" data-session="companion-12" data-kind="companion" data-label="Une escapade de plaisir · 12 heures" data-name="A Getaway of Pleasure (12 hours, from CHF 2,500)">
-              <p class="tier__time">12</p>
+            {%- assign pkg = site.data.settings.packages.getaway %}
+            <article class="tier" data-session="getaway" data-kind="companion" data-label="Une escapade de plaisir · {{ pkg.hours }} heures" data-name="A Getaway of Pleasure ({{ pkg.hours }} hours, from CHF {% include chf.html n=pkg.from lang="en" %})">
+              <p class="tier__time">{{ pkg.hours }}</p>
               <p class="tier__unit">Heures</p>
               <h3 class="tier__name">Une escapade de plaisir</h3>
               <p class="tier__text">Le plaisir et le temps forment le duo parfait lorsqu'ils sont partagés avec une compagnie merveilleuse.</p>
-              <p class="tier__price"><small>dès</small> CHF 2'500</p>
-              <a class="btn btn--sm" href="#kontakt" data-book="companion-12">Envoyer une demande</a>
+              <p class="tier__price"><small>dès</small> CHF {% include chf.html n=pkg.from %}</p>
+              <a class="btn btn--sm" href="#kontakt" data-book="getaway">Envoyer une demande</a>
             </article>
-            <article class="tier" data-session="companion-24" data-kind="companion" data-label="Une parenthèse exclusive · 24 heures" data-name="An Exclusive Indulgence (24 hours, from CHF 3,500)">
-              <p class="tier__time">24</p>
+            {%- assign pkg = site.data.settings.packages.indulgence %}
+            <article class="tier" data-session="indulgence" data-kind="companion" data-label="Une parenthèse exclusive · {{ pkg.hours }} heures" data-name="An Exclusive Indulgence ({{ pkg.hours }} hours, from CHF {% include chf.html n=pkg.from lang="en" %})">
+              <p class="tier__time">{{ pkg.hours }}</p>
               <p class="tier__unit">Heures</p>
               <h3 class="tier__name">Une parenthèse exclusive</h3>
               <p class="tier__text">Un jour et une nuit pour profiter d'une compagnie exquise, de moments d'intimité et de plaisirs partagés, sans se presser.</p>
-              <p class="tier__price"><small>dès</small> CHF 3'500</p>
-              <a class="btn btn--sm" href="#kontakt" data-book="companion-24">Envoyer une demande</a>
+              <p class="tier__price"><small>dès</small> CHF {% include chf.html n=pkg.from %}</p>
+              <a class="btn btn--sm" href="#kontakt" data-book="indulgence">Envoyer une demande</a>
             </article>
           </div>
           <p class="premium__note">J'examine chaque demande personnellement. Ensuite, nous convenons de l'acompte.</p>
@@ -241,32 +240,7 @@
           <p class="eyebrow">Galerie</p>
           <h2 id="galerie-title">Photos</h2>
         </div>
-        <div class="gallery reveal">
-          <a href="../assets/img/galerie/foto-1.jpg" data-lightbox="galerie"><img src="../assets/img/galerie/foto-1-sm.jpg" alt="Ainhoa en robe noire dos nu" width="480" height="800" loading="lazy"></a>
-          <a href="../assets/img/galerie/foto-5.jpg" data-lightbox="galerie"><img src="../assets/img/galerie/foto-5-sm.jpg" alt="Ainhoa en dentelle noire sur le lit" width="647" height="716" loading="lazy"></a>
-          <a href="../assets/img/galerie/foto-8.jpg" data-lightbox="galerie"><img src="../assets/img/galerie/foto-8-sm.jpg" alt="Ainhoa avec un chapeau au bord du lac" width="593" height="800" loading="lazy"></a>
-          <a href="../assets/img/galerie/selfie-1.jpg" data-lightbox="galerie"><img src="../assets/img/galerie/selfie-1-sm.jpg" alt="Selfie miroir en robe bleue" width="391" height="800" loading="lazy"></a>
-          <a href="../assets/img/galerie/foto-3.jpg" data-lightbox="galerie"><img src="../assets/img/galerie/foto-3-sm.jpg" alt="Ainhoa en lingerie près de la fenêtre" width="800" height="533" loading="lazy" style="object-position: 40% 50%"></a>
-          <a href="../assets/img/galerie/selfie-6.jpg" data-lightbox="galerie"><img src="../assets/img/galerie/selfie-6-sm.jpg" alt="Selfie miroir en pantalon bleu et foulard de soie" width="603" height="800" loading="lazy"></a>
-        </div>
-        <div hidden>
-          <a href="../assets/img/galerie/foto-6.jpg" data-lightbox="galerie" data-alt="Ainhoa avec un voile blanc">Photo</a>
-          <a href="../assets/img/galerie/foto-2.jpg" data-lightbox="galerie" data-alt="Ainhoa en maillot noir dans la baignoire">Photo</a>
-          <a href="../assets/img/galerie/foto-4.jpg" data-lightbox="galerie" data-alt="Ainhoa dans un bain moussant">Photo</a>
-          <a href="../assets/img/galerie/foto-7.jpg" data-lightbox="galerie" data-alt="Ainhoa en lingerie près de la fenêtre">Photo</a>
-          <a href="../assets/img/galerie/selfie-2.jpg" data-lightbox="galerie" data-alt="Selfie miroir en robe de dentelle blanche">Photo</a>
-          <a href="../assets/img/galerie/selfie-3.jpg" data-lightbox="galerie" data-alt="Selfie miroir en tenue léopard">Photo</a>
-          <a href="../assets/img/galerie/selfie-4.jpg" data-lightbox="galerie" data-alt="Selfie miroir en tenue léopard, assise">Photo</a>
-          <a href="../assets/img/galerie/selfie-5.jpg" data-lightbox="galerie" data-alt="Selfie à la lueur des bougies">Photo</a>
-          <a href="../assets/img/galerie/selfie-7.jpg" data-lightbox="galerie" data-alt="Selfie miroir en robe à motifs">Photo</a>
-          <a href="../assets/img/about/ritual-1.jpg" data-lightbox="galerie" data-alt="Salle de tantra avec bougies et rideau de bambou">Photo</a>
-          <a href="../assets/img/about/ritual-2.jpg" data-lightbox="galerie" data-alt="Ainhoa de dos à la lueur des bougies">Photo</a>
-          <a href="../assets/img/about/ritual-4.jpg" data-lightbox="galerie" data-alt="Ainhoa les bras levés entre les bougies">Photo</a>
-          <a href="../assets/img/about/ritual-5.jpg" data-lightbox="galerie" data-alt="Ainhoa à genoux dans la salle de tantra">Photo</a>
-        </div>
-        <div class="actions" style="justify-content: center">
-          <button class="btn btn--ghost" type="button" data-open-gallery="galerie" hidden>Voir les 19 photos</button>
-        </div>
+        {%- include gallery.html %}
       </div>
     </section>
 
@@ -377,14 +351,11 @@
           <p>Choisissez votre séance et l'horaire souhaité. WhatsApp s'ouvre ensuite avec votre demande, il ne vous reste plus qu'à l'envoyer.</p>
           <p class="note"><strong>Aussi le jour même :</strong> les rendez-vous le jour même sont possibles, selon disponibilité.</p>
           <p class="note note--lang">Je communique en <strong>anglais et en espagnol</strong>. Malheureusement, je ne parle pas encore français, mais vous êtes les bienvenus pour me contacter en anglais ou en espagnol.</p>
-          <ul class="info">
-            <li><span>Lun–ven</span><span>10h00–19h00</span></li>
-            <li><span>Sam</span><span>12h00–17h00</span></li>
-            <li><span>Dimanche</span><span>Indisponible</span></li>
+          <ul class="info">{% include hours.html style="list" %}
           </ul>
         </div>
 
-        <form class="form reveal" id="booking-form" data-phone="41767769921" novalidate>
+        <form class="form reveal" id="booking-form" data-phone="{{ wa_number }}" data-hours='{% include hours.html style="json" %}' novalidate>
           <div class="field">
             <label for="f-session">Séance</label>
             <select id="f-session" name="session" required>
@@ -479,7 +450,7 @@
           <p class="form__privacy">Rien n'est enregistré : WhatsApp s'ouvre avec votre demande sous forme de message, que vous envoyez vous-même.</p>
         </form>
         <noscript>
-          <p class="note">Le formulaire nécessite JavaScript. Envoyez-moi simplement votre demande directement sur WhatsApp : <a href="https://wa.me/41767769921">+41 76 776 99 21</a></p>
+          <p class="note">Le formulaire nécessite JavaScript. Envoyez-moi simplement votre demande directement sur WhatsApp : <a href="https://wa.me/{{ wa_number }}">{{ whatsapp }}</a></p>
         </noscript>
       </div>
     </section>
@@ -488,7 +459,7 @@
   <footer class="site-footer">
     <div class="container">
       <span>© <span data-year>2026</span> Private Tantra · privatetantra.ch</span>
-      <a href="https://wa.me/41767769921" target="_blank" rel="noopener">WhatsApp +41 76 776 99 21</a>
+      <a href="https://wa.me/{{ wa_number }}" target="_blank" rel="noopener">WhatsApp {{ whatsapp }}</a>
       <span>Réservé aux adultes (18+)</span>
     </div>
   </footer>

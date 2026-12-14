@@ -1,0 +1,65 @@
+{%- comment -%}
+  The opening hours in _data/settings.yml, in the page's language.
+  style="line": one line, for the hero; style="list": the rows beside the booking form;
+  style="json": the first and last start per weekday (0 is Sunday), for the form's checks.
+{%- endcomment -%}
+{%- assign hours_all = site.data.settings.hours -%}
+{%- assign hours_groups = "monday_to_friday,saturday,sunday" | split: "," -%}
+{%- case page.lang -%}
+  {%- when "en" -%}
+    {%- assign hours_short = "Mon–Fri,Sat,Sun" | split: "," -%}
+    {%- assign hours_long = "Mon–Fri,Sat,Sunday" | split: "," -%}
+    {%- assign hours_closed = "Not available" -%}
+    {%- assign hours_unit = "" -%}
+  {%- when "fr" -%}
+    {%- assign hours_short = "Lun–ven,sam,dim" | split: "," -%}
+    {%- assign hours_long = "Lun–ven,Sam,Dimanche" | split: "," -%}
+    {%- assign hours_closed = "Indisponible" -%}
+    {%- assign hours_unit = "" -%}
+  {%- else -%}
+    {%- assign hours_short = "Mo–Fr,Sa,So" | split: "," -%}
+    {%- assign hours_long = "Mo–Fr,Sa,Sonntag" | split: "," -%}
+    {%- assign hours_closed = "Nicht verfügbar" -%}
+    {%- assign hours_unit = " Uhr" -%}
+{%- endcase -%}
+{%- if include.style == "json" -%}
+  {%- assign hours_days = "1 2 3 4 5,6,0" | split: "," -%}
+  {%- assign hours_items = "" | split: "" -%}
+  {%- for hours_key in hours_groups -%}
+    {%- assign hours_day = hours_all[hours_key] -%}
+    {%- if hours_day.from and hours_day.to -%}
+      {%- capture hours_from %}{% include hhmm.html t=hours_day.from %}{% endcapture -%}
+      {%- capture hours_to %}{% include hhmm.html t=hours_day.to %}{% endcapture -%}
+      {%- assign hours_numbers = hours_days[forloop.index0] | split: " " -%}
+      {%- for hours_number in hours_numbers -%}
+        {%- capture hours_item %}"{{ hours_number }}":["{{ hours_from }}","{{ hours_to }}"]{% endcapture -%}
+        {%- assign hours_items = hours_items | push: hours_item -%}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endfor -%}
+  { {{- hours_items | join: "," -}} }
+{%- elsif include.style == "line" -%}
+  {%- assign hours_parts = "" | split: "" -%}
+  {%- for hours_key in hours_groups -%}
+    {%- assign hours_day = hours_all[hours_key] -%}
+    {%- if hours_day.from and hours_day.to -%}
+      {%- capture hours_from %}{% include time.html t=hours_day.from short="yes" %}{% endcapture -%}
+      {%- capture hours_to %}{% include time.html t=hours_day.to short="yes" %}{% endcapture -%}
+      {%- assign hours_label = hours_short[forloop.index0] -%}
+      {%- capture hours_part %}{{ hours_label }} {{ hours_from }}–{{ hours_to }}{% endcapture -%}
+      {%- assign hours_parts = hours_parts | push: hours_part -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {{- hours_parts | join: " · " }}{{ hours_unit -}}
+{%- else -%}
+  {%- for hours_key in hours_groups -%}
+    {%- assign hours_day = hours_all[hours_key] %}
+            <li><span>{{ hours_long[forloop.index0] }}</span><span>
+    {%- if hours_day.from and hours_day.to -%}
+      {% include time.html t=hours_day.from %}–{% include time.html t=hours_day.to %}{{ hours_unit }}
+    {%- else -%}
+      {{ hours_closed }}
+    {%- endif -%}
+    </span></li>
+  {%- endfor -%}
+{%- endif -%}

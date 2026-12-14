@@ -1,0 +1,54 @@
+# Private Tantra: the settings that all three pages (German, English and French) share.
+#
+# Change a value, save (commit) the file, and the site is rebuilt by itself within a few minutes.
+# Keep the indentation (two spaces) and the quotes as they are. Texts and translations stay in the
+# pages themselves: index.html (German), en/index.html (English) and fr/index.html (French).
+
+# WhatsApp number that receives every booking, with the country code
+whatsapp: +41 76 776 99 21
+
+# Opening hours: the first and the last time a massage can start. Write "closed" for a day off.
+# The booking form only accepts massage times within these hours.
+hours:
+  monday_to_friday:
+    from: "10:00"
+    to: "19:00"
+  saturday:
+    from: "12:00"
+    to: "17:00"
+  sunday: closed
+
+# Massage prices in CHF, one line per length ("60 min", "2 h", ...), in the order they are shown
+massages:
+  lingam:  # Intense Lingam & Body-to-Body
+    60 min: 300
+    90 min: 450
+  wet:  # Tantra & WET Erotic Shower
+    60 min: 350
+    90 min: 500
+    2 h: 600
+  vip-red:  # VIP Red Tantra
+    60 min: 400
+    90 min: 600
+    2 h: 750
+    3 h: 1000
+  prostata:  # Tantric Prostate Massage
+    40 min: 250
+    60 min: 350
+    90 min: 500
+
+# Companion Experience packages: their length in hours and their "from" price in CHF
+packages:
+  savouring:  # Savouring Every Moment
+    hours: 5
+    from: 1500
+  getaway:  # A Getaway of Pleasure
+    hours: 12
+    from: 2500
+  indulgence:  # An Exclusive Indulgence
+    hours: 24
+    from: 3500
+
+# Gallery: how many photos the grid shows; the others open with "View all photos".
+# The photos themselves are the files in the gallery folder, shown in file-name order.
+gallery_grid: 6

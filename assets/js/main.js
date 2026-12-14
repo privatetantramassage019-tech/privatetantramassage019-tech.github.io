@@ -18,10 +18,11 @@
       choose: "Please choose",
       chooseSession: "Choose a session first",
       sunday: "Sunday is not available. Please choose another day.",
+      closed: "I am not available on this day. Please choose another day.",
       tooLate: "Sorry, it is too late for today. Please choose another day.",
-      hours: function (saturday, from, to) {
-        return (saturday ? "On Saturdays" : "Monday to Friday") + " I am available from " + from +
-          " to " + to + ".";
+      hours: function (day, from, to) {
+        return (day === 6 ? "On Saturdays" : day === 0 ? "On Sundays" : "Monday to Friday") +
+          " I am available from " + from + " to " + to + ".";
       },
       past: "This time has already passed today. Please choose a later time.",
       under18: "Requests are only possible from the age of 18.",
@@ -45,10 +46,11 @@
       choose: "Bitte wählen",
       chooseSession: "Zuerst Sitzung wählen",
       sunday: "Sonntag ist nicht verfügbar. Bitte wählen Sie einen anderen Tag.",
+      closed: "An diesem Tag bin ich nicht verfügbar. Bitte wählen Sie einen anderen Tag.",
       tooLate: "Für heute ist es leider zu spät. Bitte wählen Sie einen anderen Tag.",
-      hours: function (saturday, from, to) {
-        return (saturday ? "Samstags" : "Montag bis Freitag") + " bin ich von " + from + " bis " + to +
-          " Uhr verfügbar.";
+      hours: function (day, from, to) {
+        return (day === 6 ? "Samstags" : day === 0 ? "Sonntags" : "Montag bis Freitag") +
+          " bin ich von " + from + " bis " + to + " Uhr verfügbar.";
       },
       past: "Diese Uhrzeit ist heute schon vorbei. Bitte wählen Sie eine spätere Uhrzeit.",
       under18: "Anfragen sind nur ab 18 Jahren möglich.",
@@ -73,9 +75,11 @@
       choose: "Veuillez choisir",
       chooseSession: "Choisissez d'abord une séance",
       sunday: "Le dimanche n'est pas disponible. Veuillez choisir un autre jour.",
+      closed: "Je ne suis pas disponible ce jour-là. Veuillez choisir un autre jour.",
       tooLate: "Désolée, il est trop tard pour aujourd'hui. Veuillez choisir un autre jour.",
-      hours: function (saturday, from, to) {
-        return (saturday ? "Le samedi" : "Du lundi au vendredi") + ", je suis disponible de " +
+      hours: function (day, from, to) {
+        return (day === 6 ? "Le samedi" : day === 0 ? "Le dimanche" : "Du lundi au vendredi") +
+          ", je suis disponible de " +
           from.replace(":", "h") + " à " + to.replace(":", "h") + ".";
       },
       past: "Cette heure est déjà passée aujourd'hui. Veuillez choisir une heure plus tardive.",
@@ -279,9 +283,14 @@
     var when = form.querySelector("#f-when");
     var error = form.querySelector("#f-error");
 
-    // Opening hours for massages by weekday (0 = Sunday): [first start, last start]
-    var HOURS = { 1: ["10:00", "19:00"], 2: ["10:00", "19:00"], 3: ["10:00", "19:00"],
-      4: ["10:00", "19:00"], 5: ["10:00", "19:00"], 6: ["12:00", "17:00"] };
+    // Opening hours for massages by weekday (0 = Sunday): [first start, last start]. They come from
+    // _data/settings.yml through the form's data-hours; a day that is missing is closed.
+    var HOURS = {};
+    try {
+      HOURS = JSON.parse(form.getAttribute("data-hours")) || {};
+    } catch (e) {
+      HOURS = {};
+    }
 
     // The massage cards and the companion packages are the single source of names and prices.
     var sessions = {};
@@ -376,13 +385,13 @@
       var bad = null;
       if (mode() === "massage") {
         if (!hours) {
-          problem = T.sunday;
+          problem = day === 0 ? T.sunday : T.closed;
           bad = date;
         } else if (today && nowTime() > hours[1]) {
           problem = T.tooLate;
           bad = date;
         } else if (time.value && (time.value < hours[0] || time.value > hours[1])) {
-          problem = T.hours(day === 6, hours[0], hours[1]);
+          problem = T.hours(day, hours[0], hours[1]);
           bad = time;
         }
       }

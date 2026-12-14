@@ -1,0 +1,82 @@
+# Descriptions of the gallery photos, read aloud by screen readers and shown when a photo
+# cannot load. Optional: a photo without an entry is described as "Ainhoa, photo 20".
+# Each entry starts with the photo's file name in the gallery folder.
+# position: which part of the photo a grid tile keeps when it crops it (across, down).
+
+01-backless-black-dress.jpg:
+  de: Ainhoa im rückenfreien schwarzen Kleid
+  en: Ainhoa in a backless black dress
+  fr: Ainhoa en robe noire dos nu
+02-black-lace-on-the-bed.jpg:
+  de: Ainhoa in schwarzer Spitze auf dem Bett
+  en: Ainhoa in black lace on the bed
+  fr: Ainhoa en dentelle noire sur le lit
+03-hat-by-the-lake.jpg:
+  de: Ainhoa mit Hut am See
+  en: Ainhoa in a hat by the lake
+  fr: Ainhoa avec un chapeau au bord du lac
+04-blue-dress-mirror.jpg:
+  de: Spiegel-Selfie im blauen Kleid
+  en: Mirror selfie in a blue dress
+  fr: Selfie miroir en robe bleue
+05-lingerie-by-the-window.jpg:
+  de: Ainhoa in Dessous am Fenster
+  en: Ainhoa in lingerie by the window
+  fr: Ainhoa en lingerie près de la fenêtre
+  position: 40% 50%
+06-silk-scarf-mirror.jpg:
+  de: Spiegel-Selfie mit blauer Hose und Seidentuch
+  en: Mirror selfie in blue trousers and a silk scarf
+  fr: Selfie miroir en pantalon bleu et foulard de soie
+07-white-veil.jpg:
+  de: Ainhoa mit weissem Schleier
+  en: Ainhoa with a white veil
+  fr: Ainhoa avec un voile blanc
+08-black-swimsuit-in-the-bath.jpg:
+  de: Ainhoa im schwarzen Badeanzug in der Wanne
+  en: Ainhoa in a black swimsuit in the bath
+  fr: Ainhoa en maillot noir dans la baignoire
+09-bubble-bath.jpg:
+  de: Ainhoa in der Badewanne mit Schaum
+  en: Ainhoa in a bubble bath
+  fr: Ainhoa dans un bain moussant
+10-lingerie-by-the-window.jpg:
+  de: Ainhoa in Dessous am Fenster
+  en: Ainhoa in lingerie by the window
+  fr: Ainhoa en lingerie près de la fenêtre
+11-white-lace-dress.jpg:
+  de: Spiegel-Selfie im weissen Spitzenkleid
+  en: Mirror selfie in a white lace dress
+  fr: Selfie miroir en robe de dentelle blanche
+12-leopard-outfit.jpg:
+  de: Spiegel-Selfie in Leoparden-Outfit
+  en: Mirror selfie in a leopard outfit
+  fr: Selfie miroir en tenue léopard
+13-leopard-outfit-sitting.jpg:
+  de: Spiegel-Selfie in Leoparden-Outfit, sitzend
+  en: Mirror selfie in a leopard outfit, sitting
+  fr: Selfie miroir en tenue léopard, assise
+14-candlelight-selfie.jpg:
+  de: Selfie im Kerzenlicht
+  en: Selfie by candlelight
+  fr: Selfie à la lueur des bougies
+15-patterned-dress.jpg:
+  de: Spiegel-Selfie im gemusterten Kleid
+  en: Mirror selfie in a patterned dress
+  fr: Selfie miroir en robe à motifs
+16-tantra-room.jpg:
+  de: Tantra-Raum mit Kerzen und Bambusvorhang
+  en: Tantra room with candles and a bamboo curtain
+  fr: Salle de tantra avec bougies et rideau de bambou
+17-from-behind-by-candlelight.jpg:
+  de: Ainhoa von hinten im Kerzenlicht
+  en: Ainhoa from behind by candlelight
+  fr: Ainhoa de dos à la lueur des bougies
+18-raised-arms-among-candles.jpg:
+  de: Ainhoa mit erhobenen Armen zwischen Kerzen
+  en: Ainhoa with raised arms among candles
+  fr: Ainhoa les bras levés entre les bougies
+19-kneeling-in-the-tantra-room.jpg:
+  de: Ainhoa kniend im Tantra-Raum
+  en: Ainhoa kneeling in the tantra room
+  fr: Ainhoa à genoux dans la salle de tantra

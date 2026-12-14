@@ -1,0 +1,9 @@
+{%- comment -%}
+  The price rows of one massage card: massages.<id> in _data/settings.yml.
+{%- endcomment -%}
+{%- for prices_row in site.data.settings.massages[include.id] -%}
+  {%- assign prices_length = prices_row[0] -%}
+  {%- assign prices_chf = prices_row[1] -%}
+  {%- capture prices_amount %}{% include chf.html n=prices_chf %}{% endcapture %}
+                <div><dt>{{ prices_length }}</dt><dd><small>CHF</small>{{ prices_amount }}</dd></div>
+{%- endfor -%}

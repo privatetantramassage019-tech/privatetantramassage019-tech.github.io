@@ -1,0 +1,21 @@
+{%- comment -%}
+  A time from _data/settings.yml as "HH:MM". Written without quotes, YAML reads 10:00 as a number of
+  minutes (600), and 10 as an hour; both come out as "10:00".
+  Liquid variables are shared with the page, so every include prefixes its own with its name.
+{%- endcomment -%}
+{%- assign hhmm_raw = include.t | append: "" -%}
+{%- if hhmm_raw contains ":" -%}
+  {%- assign hhmm_parts = hhmm_raw | split: ":" -%}
+  {%- assign hhmm_h = hhmm_parts[0] | plus: 0 -%}
+  {%- assign hhmm_m = hhmm_parts[1] | plus: 0 -%}
+{%- else -%}
+  {%- assign hhmm_n = hhmm_raw | plus: 0 -%}
+  {%- if hhmm_n < 24 -%}
+    {%- assign hhmm_h = hhmm_n -%}
+    {%- assign hhmm_m = 0 -%}
+  {%- else -%}
+    {%- assign hhmm_h = hhmm_n | divided_by: 60 -%}
+    {%- assign hhmm_m = hhmm_n | modulo: 60 -%}
+  {%- endif -%}
+{%- endif -%}
+{{- hhmm_h | plus: 100 | append: "" | slice: 1, 2 }}:{{ hhmm_m | plus: 100 | append: "" | slice: 1, 2 -}}

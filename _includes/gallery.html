@@ -1,0 +1,55 @@
+{%- comment -%}
+  The gallery: every photo in the gallery folder, in file-name order, as tools/photos.py lists them in
+  _data/gallery.json. The first ones (gallery_grid in _data/settings.yml) fill the grid; the others
+  only open in the photo viewer. Their descriptions are in _data/photos.yml.
+{%- endcomment -%}
+{%- assign gallery_photos = site.data.gallery -%}
+{%- assign gallery_grid = site.data.settings.gallery_grid | default: 6 -%}
+{%- case page.lang -%}
+  {%- when "en" -%}
+    {%- assign gallery_word = "Photo" -%}
+    {%- assign gallery_generic = "Ainhoa, photo " -%}
+    {%- capture gallery_button %}View all {{ gallery_photos.size }} photos{% endcapture -%}
+  {%- when "fr" -%}
+    {%- assign gallery_word = "Photo" -%}
+    {%- assign gallery_generic = "Ainhoa, photo " -%}
+    {%- capture gallery_button %}Voir les {{ gallery_photos.size }} photos{% endcapture -%}
+  {%- else -%}
+    {%- assign gallery_word = "Foto" -%}
+    {%- assign gallery_generic = "Ainhoa, Foto " -%}
+    {%- capture gallery_button %}Alle {{ gallery_photos.size }} Fotos ansehen{% endcapture -%}
+{%- endcase -%}
+{%- assign gallery_dir = page.root | append: "assets/img/gallery/" %}
+        <div class="gallery reveal">
+{%- for gallery_photo in gallery_photos limit: gallery_grid -%}
+  {%- assign gallery_about = site.data.photos[gallery_photo.source] -%}
+  {%- if gallery_about[page.lang] -%}
+    {%- assign gallery_alt = gallery_about[page.lang] -%}
+  {%- else -%}
+    {%- assign gallery_alt = gallery_generic | append: forloop.index -%}
+  {%- endif %}
+          <a href="{{ gallery_dir }}{{ gallery_photo.file }}" data-lightbox="galerie"><img
+            src="{{ gallery_dir }}thumbs/{{ gallery_photo.file }}" alt="{{ gallery_alt | escape }}"
+            width="{{ gallery_photo.thumb_width }}" height="{{ gallery_photo.thumb_height }}" loading="lazy"
+            {%- if gallery_about.position %} style="object-position: {{ gallery_about.position }}"
+            {%- endif %}></a>
+{%- endfor %}
+        </div>
+        <div hidden>
+{%- for gallery_photo in gallery_photos offset: gallery_grid -%}
+  {%- assign gallery_about = site.data.photos[gallery_photo.source] -%}
+  {%- if gallery_about[page.lang] -%}
+    {%- assign gallery_alt = gallery_about[page.lang] -%}
+  {%- else -%}
+    {%- assign gallery_number = forloop.index | plus: gallery_grid -%}
+    {%- assign gallery_alt = gallery_generic | append: gallery_number -%}
+  {%- endif %}
+          <a href="{{ gallery_dir }}{{ gallery_photo.file }}" data-lightbox="galerie"
+            data-alt="{{ gallery_alt | escape }}">{{ gallery_word }}</a>
+{%- endfor %}
+        </div>
+        <div class="actions" style="justify-content: center">
+          <button class="btn btn--ghost" type="button" data-open-gallery="galerie" hidden>
+            {{- gallery_button -}}
+          </button>
+        </div>

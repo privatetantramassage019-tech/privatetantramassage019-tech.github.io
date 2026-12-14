@@ -1,0 +1,12 @@
+{%- comment -%}
+  A time from _data/settings.yml as the page's language writes it: 10.00 (German), 10:00 (English),
+  10h00 (French). short="yes" leaves out ":00" in German and French: 10, 10h.
+{%- endcomment -%}
+{%- capture time_hhmm %}{% include hhmm.html t=include.t %}{% endcapture -%}
+{%- assign time_h = time_hhmm | slice: 0, 2 | plus: 0 -%}
+{%- assign time_m = time_hhmm | slice: 3, 2 -%}
+{%- case page.lang -%}
+  {%- when "en" -%}{{ time_h }}:{{ time_m }}
+  {%- when "fr" -%}{{ time_h }}h{% unless include.short and time_m == "00" %}{{ time_m }}{% endunless %}
+  {%- else -%}{{ time_h }}{% unless include.short and time_m == "00" %}.{{ time_m }}{% endunless %}
+{%- endcase -%}
