@@ -37,7 +37,7 @@ The session the client picks sets the form's mode:
 
 Both modes ask for the client's phone number (at least seven digits), which goes into the message.
 
-- **Massages** ask for duration, date, time, first visit and a few words about the client. Date and time
+- **Massages** ask for duration, date, time, a name or alias, and first visit. Date and time
   are checked against the opening hours, `HOURS` in `assets/js/main.js`. Same-day requests are fine, but
   not for a time that has already passed; the message marks them "(today)".
 - **Companion packages** show the companion instructions (request, review, deposit) and ask for the start

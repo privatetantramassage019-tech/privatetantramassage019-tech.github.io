@@ -392,7 +392,7 @@
             </select>
           </div>
 
-          <p class="guide" data-mode="massage">Wählen Sie Dauer, Datum und Uhrzeit und schreiben Sie ein paar Worte über sich. Ich bestätige Ihren Termin per WhatsApp.</p>
+          <p class="guide" data-mode="massage">Wählen Sie Dauer, Datum und Uhrzeit. Ich bestätige Ihren Termin per WhatsApp.</p>
           <div class="guide guide--premium" data-mode="companion" hidden>
             <p class="guide__title"><svg aria-hidden="true"><use href="#star"/></svg>Companion Experience</p>
             <p>Diese Anfragen prüfe ich persönlich. Bitte beantworten Sie alle Fragen ehrlich und vollständig, mit Ihrem richtigen Namen.</p>
@@ -421,6 +421,11 @@
             </div>
           </div>
           <p class="field-error" id="f-when" hidden></p>
+
+          <div class="field" data-mode="massage">
+            <label for="f-alias">Name oder Alias</label>
+            <input id="f-alias" name="alias" type="text" autocomplete="nickname" required>
+          </div>
 
           <div class="field" data-mode="companion" hidden>
             <label for="f-name">Vor- und Nachname</label>
@@ -452,7 +457,7 @@
             </div>
           </fieldset>
 
-          <div class="field">
+          <div class="field" data-mode="companion" hidden>
             <label for="f-about">Über Sie</label>
             <textarea id="f-about" name="about" required placeholder="Ein paar Worte über Sie"></textarea>
           </div>

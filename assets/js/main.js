@@ -488,11 +488,9 @@
           "• Duration: " + option.label + " (CHF " + option.price + ")",
           "• Date: " + day,
           "• Time: " + time.value,
+          "• Name: " + text("alias"),
           "• Phone: " + text("phone"),
-          "• First visit: " + data.get("first"),
-          "",
-          "About me:",
-          text("about")
+          "• First visit: " + data.get("first")
         );
       }
       lines.push("", "Thank you");
