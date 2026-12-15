@@ -1,6 +1,7 @@
 """Makes the web copies of the gallery photos.
 
-Every JPEG, PNG or WebP in the gallery/ folder becomes, in file-name order:
+Every JPEG, PNG, WebP or HEIC photo (an iPhone's own format) in the gallery/ folder becomes, in
+file-name order:
 
 - assets/img/gallery/<name>.jpg, at most 1600 px on its long side, for the photo viewer
 - assets/img/gallery/thumbs/<name>.jpg, just big enough for a tile of the gallery grid
@@ -9,8 +10,9 @@ Both are saved without the camera's data (date, camera, location). The list of p
 goes to _data/gallery.json, which the pages read when Jekyll builds them. A file that is not a photo
 it can read is skipped with a message, so one bad upload does not stop the site from being published.
 
-Run it before `jekyll build`; it needs Pillow (`pip install pillow`). The GitHub workflow in
-.github/workflows/pages.yml does both.
+Run it before `jekyll build`; it needs Pillow, and pillow-heif for HEIC photos
+(`pip install pillow pillow-heif`). Without pillow-heif, HEIC photos are skipped with a message. The
+GitHub workflow in .github/workflows/pages.yml does both.
 """
 
 import json
@@ -21,6 +23,11 @@ from pathlib import Path
 
 from PIL import Image, ImageOps
 
+try:
+    from pillow_heif import register_heif_opener
+except ImportError:
+    register_heif_opener = None
+
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "gallery"
 OUT = ROOT / "assets" / "img" / "gallery"
@@ -29,6 +36,11 @@ LIST = ROOT / "_data" / "gallery.json"
 FULL = 1600  # long side of the copy the photo viewer shows
 TILE = (720, 960)  # the thumbnail covers a grid tile (3:4) at twice its size
 TYPES = {".jpg", ".jpeg", ".png", ".webp"}
+HEIF = {".heic", ".heif"}  # iPhone photos; Pillow opens them through pillow-heif
+
+if register_heif_opener:
+    register_heif_opener()
+    TYPES |= HEIF
 
 
 def natural(path):
@@ -61,7 +73,11 @@ def main():
         if path.name.startswith(".") or not path.is_file():
             continue
         if path.suffix.lower() not in TYPES:
-            print(f"skipped {path.name}: only JPEG, PNG and WebP photos are shown", file=sys.stderr)
+            if path.suffix.lower() in HEIF:
+                reason = "HEIC photos need pillow-heif (pip install pillow-heif)"
+            else:
+                reason = "only JPEG, PNG, WebP and HEIC photos are shown"
+            print(f"skipped {path.name}: {reason}", file=sys.stderr)
             continue
         try:
             with Image.open(path) as original:

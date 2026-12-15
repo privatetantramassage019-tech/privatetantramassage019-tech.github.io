@@ -85,15 +85,16 @@ The parts that switch are marked `data-mode="massage"` or `data-mode="companion"
 change before publishing it, on a computer with Ruby and Python:
 
 ```sh
-pip install pillow                  # once
+pip install pillow pillow-heif      # once
 bundle install                      # once: Jekyll, as Gemfile asks
 python3 tools/photos.py             # the gallery's copies and _data/gallery.json
 bundle exec jekyll serve            # then open http://localhost:4000
 ```
 
 `tools/photos.py` makes, for each photo in `gallery/`, a copy of at most 1600 px for the photo viewer
-and a thumbnail for the grid, in `assets/img/gallery/`, both without the photo's camera data. It lists
-them in `_data/gallery.json`. Both are made anew on each build and are not committed.
+and a thumbnail for the grid, in `assets/img/gallery/`. Both are JPEG and leave out the photo's camera
+data. It reads JPEG, PNG, WebP and, through pillow-heif, the HEIC photos iPhones take. It lists the
+copies in `_data/gallery.json`. Both are made anew on each build and are not committed.
 
 ## Publishing
 

@@ -137,12 +137,9 @@ itself, so you can upload photos at full size.
 2. Drag your photos in. Each photo can be up to 25 MB, and you can upload up to 100 at a time.
 3. Click **Commit changes**.
 
-The site shows **JPG, PNG and WebP** photos. It doesn't show HEIC photos, which iPhones take by
-default. A HEIC photo is quietly left out: the site still updates, but the photo never appears. To get JPG
-photos instead, either:
-
-- make your iPhone take JPG photos: **Settings → Camera → Formats → Most Compatible**, or
-- export the photos as JPEG first, for example in Photos on a Mac.
+The site shows **JPG, PNG, WebP and HEIC** photos, so photos from an iPhone work as they are. GitHub
+may not show a preview of a HEIC photo, but the website will show it. Other files, such as videos, are
+left out.
 
 ### Choose the order
 
@@ -186,8 +183,8 @@ The website's own copies leave that information out, but the photos uploaded her
 location before uploading:
 
 - **On iPhone:** when you share or AirDrop a photo, tap **Options** at the top and turn off **Location**.
-- **On a Mac:** in Photos, choose **File → Export → Export 1 Photo…**. Set **Photo Kind** to JPEG and
-  untick **Location Information**. This also turns a HEIC photo into a JPG.
+- **On a Mac:** in Photos, choose **File → Export → Export 1 Photo…** and untick **Location
+  Information**.
 
 A deleted photo stays in the history (see [Remove a photo](#remove-a-photo)). Only upload photos you are
 happy to have public for good.

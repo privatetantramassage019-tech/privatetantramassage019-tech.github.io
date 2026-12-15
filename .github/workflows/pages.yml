@@ -29,7 +29,7 @@ jobs:
 
       - name: Resize the gallery photos
         run: |
-          python -m pip install --quiet pillow
+          python -m pip install --quiet pillow pillow-heif
           python tools/photos.py
 
       - uses: ruby/setup-ruby@v1
