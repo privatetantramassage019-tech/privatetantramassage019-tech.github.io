@@ -5,6 +5,7 @@
 # the files that only build it
 exclude:
   - README.md
+  - DEVELOPING.md
   - Gemfile
   - Gemfile.lock
   - gallery

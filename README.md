@@ -1,122 +1,269 @@
-# privatetantra.ch
+# How to update your website
 
-The Private Tantra website: one page each in German, English and French, in HTML, CSS and a little
-JavaScript. Jekyll fills the pages from one settings file and the photo folder, and a GitHub workflow
-publishes the result on GitHub Pages after every change to `main`. There is no WordPress and no
-database.
+This guide shows how to change your website yourself:
+<https://privatetantramassage019-tech.github.io/>. You can change prices, opening hours, the companion
+packages, the WhatsApp number and the gallery photos.
 
-## Everyday changes
+All changes are made here on github.com, in the web browser of a computer. A change goes live by itself a
+few minutes after you save it. The German, English and French pages all change together, so you only make
+each change once.
 
-Both can be made on github.com, in the browser: open the file or folder, change it, and commit. The
-site is rebuilt and published by itself within a few minutes (the repository's Actions tab shows the
-run).
+| What you want to change                                  | Where                                     |
+| -------------------------------------------------------- | ----------------------------------------- |
+| Massage prices, opening hours, packages, WhatsApp number | the file [`_data/settings.yml`][settings] |
+| Gallery photos                                           | the folder [`gallery`](gallery)           |
+| Photo descriptions (optional)                            | the file [`_data/photos.yml`][photos]     |
+| Any other text                                           | see [Other texts](#other-texts)           |
 
-- **Opening hours, prices, packages, the WhatsApp number**: `_data/settings.yml`, the same for all three
-  languages. The comments in the file say what each value does.
-- **Gallery photos**: the `gallery/` folder. Upload a photo there (Add file → Upload files) and it
-  appears on all three pages; delete one and it disappears. Photos are shown in file-name order, so
-  `01-…` comes first; the first six (`gallery_grid` in the settings) fill the grid, and the others
-  open with "View all photos". JPEG, PNG and WebP work, at any size: the workflow makes smaller copies
-  for the site.
-- **Photo descriptions** (optional): `_data/photos.yml`, in German, English and French. A photo without
-  one is described as "Ainhoa, photo 20". `position` picks which part of a photo a grid tile keeps
-  when it crops it.
+First sign in to github.com with the website's account. Without it, you can't edit or upload anything.
 
-The repository is public, so everything uploaded can be seen there in full, including what a phone
-stores in a photo, such as where it was taken. The site's own copies leave that out, but the files in
-`gallery/` keep it: turn the location off when sharing or saving a photo before uploading it.
+## Saving a change
 
-Texts and translations are in the pages themselves.
+GitHub calls saving a change a "commit". It works the same way every time:
 
-## The pages
+1. Open the file and click the pencil button (**Edit file**) at the top right.
+2. Make your change.
+3. Click the green **Commit changes...** button at the top right.
+4. In the box that opens, keep the option to commit directly to the `main` branch. Then click
+   **Commit changes**.
 
-`index.html` (German), `en/index.html` (English) and `fr/index.html` (French) have the same seven
-sections, in this order: hero, Massagen & Preise (`#massagen`), the premium Companion Experience box
-(`#companion`), Galerie (`#galerie`), Über mich (`#ueber-mich`), Erfahrungen (`#erfahrungen`) and
-Termin buchen with the booking form (`#kontakt`). The section ids are the same in every language, so the
-DE / EN / FR switch in the header opens the other page at the section being read. On phones and tablets
-the switch folds into a round button that opens a small language menu.
+To check that your change is online, see [Is it live?](#is-it-live).
 
-Each page starts with a few lines of front matter (`lang`, and `root`, the way back to the site's top
-folder). The values from the settings are put in with `{{ … }}` and `{% include … %}`; the pieces that
-all three pages share are in `_includes/`:
+## Prices, opening hours, packages and WhatsApp
 
-- `hours.html`: the opening hours in the hero and beside the form, and the hours the form checks
-- `prices.html` and `chf.html`: a massage's price rows, and amounts like 1'500 or 1,500
-- `gallery.html`: the gallery grid, the photos only the photo viewer opens, and its button
-- `time.html` and `hhmm.html`: times written the way each language writes them
+All of these are in one file, [`_data/settings.yml`][settings]. This link opens it straight in the
+editor: [edit settings.yml][edit-settings].
 
-The old addresses (`/massagen/`, `/kontakt/`, …) are small pages that forward to the matching section,
-so links shared over the years still work. The old massage anchors (`/massagen#standard` and so on) still
-land on the right card.
+Three rules keep the file working:
 
-Shared files:
+- **Change only what comes after the colon.** Leave the spaces at the start of each line as they are.
+  Make spaces with the space bar, never with the Tab key.
+- **Write prices as plain numbers:** `1000`, never `1'000`, `1.000` or `CHF 1000`. The site adds "CHF"
+  and the apostrophe by itself. A price written any other way can come out wrong on the site: `1'000`
+  shows as "CHF 1". So look at the site after you change a price.
+- **Everything after a `#` is a note.** The site ignores it, and so can you.
 
-- `assets/css/style.css`: all styles (colours and fonts at the top, under `:root`)
-- `assets/js/main.js`: mobile menu, language switch, photo viewer, booking form, the floating booking
-  button, the 18+ notice and the fade-in on scroll. The texts it writes (form messages, the 18+ notice)
-  are in `TEXTS` at the top, in German, English and French; the page's `lang` attribute picks one.
-- `assets/fonts/`: Cormorant Garamond and Jost, served from the site itself so no visitor data goes to
-  Google
-- `assets/img/`: logo, hero and the photos of the massage cards and the About section
-- `tools/photos.py`: makes the gallery's copies (see Building)
+### Massage prices
 
-## Booking
-
-Every booking goes through the form in `#kontakt`. It sends nothing to any server: it checks the entries
-and opens WhatsApp with an English message, which the client sends themselves.
-
-The session the client picks sets the form's mode. Both modes ask for the client's phone number (at least
-seven digits), which goes into the message.
-
-- **Massages** ask for duration, date, time, a name or alias, and first visit. Date and time are checked
-  against the opening hours in the settings, which reach the script through the form's `data-hours`.
-  Same-day requests are fine, but not for a time that has already passed; the message marks them
-  "(today)".
-- **Companion packages** show the companion instructions (request, review, deposit) and ask for the start
-  date, an optional start time, full name, age, nationality, first visit, a few words about the client,
-  how the date should be planned, and a tick that the request is reviewed first and a deposit follows.
-  Requests under 18 are refused.
-
-The parts that switch are marked `data-mode="massage"` or `data-mode="companion"` in the form.
-
-- **Sessions and prices**: the form reads them from the massage cards (`data-session` and their price
-  rows) and from the `.tier` boxes in `#companion`. The "Buchen" and "Anfrage stellen" buttons preselect
-  their session through `data-book`.
-- **Names in the message**: on the cards and the packages, `data-label` is the name in the form's list,
-  in the page's language; `data-name` is the English name that goes into the WhatsApp message, so it is
-  the same on all three pages and Ainhoa can read it.
-- **Same day**: said in the hero and in the note beside the form.
-- **Languages**: Ainhoa writes in English and Spanish; the note beside the form says so on every page.
-
-## Other edits
-
-- **All three languages**: every change to a text goes into `index.html`, `en/index.html` and
-  `fr/index.html`. The English and French pages link the shared files one folder up (`../assets/…`).
-  Reviews stay in the language they were written in, on every page.
-- **A review**: the three short quotes are under `#erfahrungen`; all eight in full are in the
-  "Alle 8 Bewertungen lesen" block below them. Update the count in the hero and the section title too.
-- **The 18+ notice**: remove the `// 18+ notice` block at the end of `assets/js/main.js` and the
-  `age-pending` lines in the `<head>` of each page to turn it off.
-
-## Building
-
-`.github/workflows/pages.yml` builds and publishes the site; nothing has to be built by hand. To see a
-change before publishing it, on a computer with Ruby and Python:
-
-```sh
-pip install pillow                  # once
-bundle install                      # once: Jekyll, as Gemfile asks
-python3 tools/photos.py             # the gallery's copies and _data/gallery.json
-bundle exec jekyll serve            # then open http://localhost:4000
+```yaml
+massages:
+  lingam:  # Intense Lingam & Body-to-Body
+    60 min: 300
+    90 min: 450
 ```
 
-`tools/photos.py` makes, for each photo in `gallery/`, a copy of at most 1600 px for the photo viewer
-and a thumbnail for the grid, in `assets/img/gallery/`, both without the photo's camera data. It lists
-them in `_data/gallery.json`. Both are made anew on each build and are not committed.
+Each massage has one line per length, in the order the site shows them.
 
-## Publishing
+- **Change a price:** change the number.
+- **Remove a length:** delete its line.
+- **Add a length:** add a line in the place where it should appear, with the same spaces in front as the
+  lines around it. Here a 2-hour session is added:
 
-Commit and `git push`; the workflow publishes within a few minutes. In the repository's settings, Pages
-takes its site from GitHub Actions. This repository's git settings push with the site's own GitHub
-account, so check `git config --local --list` before pushing from a new clone.
+  ```yaml
+    lingam:  # Intense Lingam & Body-to-Body
+      60 min: 300
+      90 min: 450
+      2 h: 600
+  ```
+
+The site shows each length exactly as you write it, on all three pages and in the booking form, so keep
+the style `40 min`, `60 min`, `2 h`. The names after `#` are only notes; the names you see on the site
+are in the pages.
+
+### Opening hours
+
+```yaml
+hours:
+  monday_to_friday:
+    from: "10:00"
+    to: "19:00"
+  saturday:
+    from: "12:00"
+    to: "17:00"
+  sunday: closed
+```
+
+- `from` is the first time a massage can start, and `to` is the last. The site shows these as the
+  opening hours, and the booking form refuses massage times outside them.
+- Write times with a colon and in quotes: `"10:00"`.
+- **To take a day off,** replace that day's three lines with one, for example `saturday: closed`.
+- **To open on Sundays,** replace `sunday: closed` with:
+
+  ```yaml
+    sunday:
+      from: "12:00"
+      to: "16:00"
+  ```
+
+Monday to Friday always share the same hours. You can't change one weekday by itself.
+
+### Companion packages
+
+```yaml
+packages:
+  savouring:  # Savouring Every Moment
+    hours: 5
+    from: 1500
+```
+
+`hours` is the length of the package in hours, and `from` is its starting price in CHF. The package names
+and descriptions are in the pages.
+
+### WhatsApp number
+
+```yaml
+whatsapp: +41 76 776 99 21
+```
+
+Every booking request goes to this number. Write it with `+` and the country code; spaces are fine.
+
+### How many photos the gallery shows
+
+```yaml
+gallery_grid: 6
+```
+
+This is the number of photos shown on the page. The other photos open with "View all photos".
+
+## Photos
+
+The gallery shows every photo in the [`gallery`](gallery) folder. The site makes smaller copies by
+itself, so you can upload photos at full size.
+
+### Add a photo
+
+1. Open the [`gallery`](gallery) folder, then click **Add file** → **Upload files**. Or use this link:
+   [upload to the gallery][upload].
+2. Drag your photos in. Each photo can be up to 25 MB, and you can upload up to 100 at a time.
+3. Click **Commit changes**.
+
+The site shows **JPG, PNG and WebP** photos. It doesn't show HEIC photos, which iPhones take by
+default. A HEIC photo is quietly left out: the site still updates, but the photo never appears. To get JPG
+photos instead, either:
+
+- make your iPhone take JPG photos: **Settings → Camera → Formats → Most Compatible**, or
+- export the photos as JPEG first, for example in Photos on a Mac.
+
+### Choose the order
+
+Photos are shown in the order of their file names:
+
+- Names that start with a number come first, in number order: `2-…` comes before `10-…`.
+- Names that don't start with a number come last.
+- The first six photos (`gallery_grid` in the settings) are shown on the page.
+
+Give a photo its name on your computer before you upload it. GitHub can't rename a photo after it has been
+uploaded. For example:
+
+- To put a photo **at the end**, use the next number: `20-at-the-lake.jpg`.
+- To put it **first**, start the name with `00-`.
+- To put it **between** `03-…` and `04-…`, start the name with `03b-`.
+
+To move a photo that is already uploaded, do it in three steps:
+
+1. Open the photo and download it with the download button at the top right.
+2. Delete it here.
+3. Upload it again under its new name.
+
+The grid shows every photo as an upright tile, so wide photos are cropped there. When a visitor opens a
+photo, they see the whole of it.
+
+### Remove a photo
+
+1. Open the photo.
+2. Click the **…** button at the top right, then **Delete file**.
+3. Click **Commit changes**.
+
+The photo disappears from the website, but it stays in the site's history here on GitHub. Anyone who
+knows where to look can still find it there.
+
+### Before you upload: privacy
+
+This folder is public. Anyone can open the photos in it at full size, file names included. They can also
+see what your phone saved in each photo, which is often the place where it was taken.
+
+The website's own copies leave that information out, but the photos uploaded here keep it. So remove the
+location before uploading:
+
+- **On iPhone:** when you share or AirDrop a photo, tap **Options** at the top and turn off **Location**.
+- **On a Mac:** in Photos, choose **File → Export → Export 1 Photo…**. Set **Photo Kind** to JPEG and
+  untick **Location Information**. This also turns a HEIC photo into a JPG.
+
+A deleted photo stays in the history (see [Remove a photo](#remove-a-photo)). Only upload photos you are
+happy to have public for good.
+
+### Photo descriptions (optional)
+
+[`_data/photos.yml`](_data/photos.yml) holds a short description of each photo in German, English and
+French. Screen readers read these descriptions aloud for blind visitors. A photo without a description is
+called "Ainhoa, photo 20" and so on. To add one, write the photo's exact file name, then the three
+languages:
+
+```yaml
+20-at-the-lake.jpg:
+  de: Ainhoa am See
+  en: Ainhoa by the lake
+  fr: Ainhoa au bord du lac
+```
+
+A `position` line chooses which part of a photo its grid tile keeps when the tile crops it. The first
+number is across, the second is down. `50% 50%` is the centre, and `50% 20%` keeps more of the top.
+
+If you give a photo a new name, change its name here too.
+
+## Is it live?
+
+Each change starts a "Publish site" run on the [Actions][actions] page:
+
+- a yellow dot means it is still working,
+- a green ✓ means your change is live, usually after about a minute,
+- a red ✗ means it failed, and the website stays as it was before.
+
+Then reload the website. Your browser can keep showing the old page for up to ten minutes; if you still
+see it, wait a little and reload again.
+
+## If something goes wrong
+
+- **A red ✗ on the Actions page.** It is usually a small typing mistake in `settings.yml`, such as a
+  missing space after a colon, a Tab, or a missing quote. Click the run, then **build**, then the step
+  with the red mark. The error usually names the file and the line. Fix the line and commit again.
+- **A green ✓, but something on the site looks wrong.** Check how the value is written, for example a
+  price written as `1'000`.
+- **To go back to an earlier version.** Every file has a **History** button that shows its earlier
+  versions.
+
+## Other texts
+
+All other texts, such as the massage names and descriptions, "About me", the reviews and the package
+descriptions, are written in the page files, one per language:
+
+- [`index.html`](index.html) for German,
+- [`en/index.html`](en/index.html) for English,
+- [`fr/index.html`](fr/index.html) for French.
+
+**A small wording fix** is fine to do yourself:
+
+1. Open the file in the editor.
+2. Find the words.
+3. Change only the words, not the `<…>` tags around them.
+4. Make the same change in all three files.
+
+Reviews stay in the language they were written in, on every page.
+
+**For anything bigger, ask for help,** for example a new massage, a new review or a new section. One wrong
+character in these files can break the layout.
+
+## How bookings arrive
+
+When a visitor books, the form opens WhatsApp with a message in English. The visitor sends it themselves
+to the number in the settings. The website itself stores nothing.
+
+---
+
+Technical notes for whoever maintains the code are in [DEVELOPING.md](DEVELOPING.md).
+
+[settings]: _data/settings.yml
+[photos]: _data/photos.yml
+[edit-settings]: https://github.com/privatetantramassage019-tech/privatetantramassage019-tech.github.io/edit/main/_data/settings.yml
+[upload]: https://github.com/privatetantramassage019-tech/privatetantramassage019-tech.github.io/upload/main/gallery
+[actions]: https://github.com/privatetantramassage019-tech/privatetantramassage019-tech.github.io/actions
